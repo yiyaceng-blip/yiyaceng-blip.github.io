@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>糕糕 STUDIO | 2024—2026 作品集與繪圖委託</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入瑞士/日系編輯感字體：Space Grotesk + Inter + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       設計系統變數與基礎版面 (Design Tokens & Base Editorial Styles)
+       ========================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-paper: #F7F7F5;
+      --ink-black: #111111;
+      --ink-muted: #666666;
+      --hairline: #E5E5E5;
+      --accent-lime: #C8E619;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      padding-top: 64px;    /* 預留固定頂部導覽列高度 */
+      padding-bottom: 44px; /* 預留固定底部聯絡列高度 */
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+    }
+
+    .lime-badge {
+      background-color: var(--accent-lime);
+      color: var(--ink-black);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       桌面版自訂黃綠色微互動游標跟隨點（僅於具備精準指標之桌面裝置啟用）
+       ========================================================================== */
+    .cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: var(--accent-lime);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.28s var(--ease-editorial), height 0.28s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease, opacity 0.22s ease;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid transparent;
+    }
+    .cursor-follower.is-active { opacity: 1; }
+    .cursor-follower.is-hovering {
+      width: 44px;
+      height: 44px;
+      background-color: rgba(200, 230, 25, 0.45);
+      border-color: var(--ink-black);
+    }
+    .cursor-follower.has-label {
+      width: 68px;
+      height: 68px;
+      background-color: rgba(200, 230, 25, 0.92);
+      border-color: var(--ink-black);
+      mix-blend-mode: normal;
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.14);
+    }
+    .cursor-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-black);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-spring);
+      white-space: nowrap;
+    }
+    .cursor-follower.has-label .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-follower { display: none !important; }
+    }
+
+    /* ==========================================================================
+       全站放大微互動：滑鼠跟隨 3D 晃動 / 傾斜 (Mouse-Following Sway & Tilt)
+       ========================================================================== */
+    .sway-interactive {
+      will-change: transform;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-editorial), box-shadow 0.4s var(--ease-editorial), border-color 0.35s ease;
+    }
+    .sway-interactive.is-swaying {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* ==========================================================================
+       分頁切換過渡動畫
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.42s var(--ease-editorial) forwards;
+    }
+    .page-view.is-active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       主頁 1：最新上架無限跑馬燈 (Editorial Marquee)
+       ========================================================================== */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-paper);
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 10px 0;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       主頁 2：翻頁書封面與全螢幕線上 PDF 閱讀器 (Full-Viewport Flipbook Modal)
+       ========================================================================== */
+    .cover-book-card {
+      width: min(370px, 86vw);
+      aspect-ratio: 3 / 4.15;
+      background-color: var(--bg-white);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      box-shadow: 0 22px 48px -12px rgba(17, 17, 17, 0.14), 0 4px 10px rgba(17, 17, 17, 0.05);
+      transition: transform 0.52s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+      cursor: pointer;
+      transform-style: preserve-3d;
+    }
+    .cover-book-card:hover {
+      box-shadow: 0 36px 70px -14px rgba(17, 17, 17, 0.22), 0 0 0 2.5px var(--accent-lime);
+    }
+    .cover-book-card:hover .artwork-block-inner {
+      transform: scale(1.14);
+    }
+
+    /* ==========================================================================
+       主頁 3：關於我 (About Me) 放射狀彈出頭像與對話框動畫（含完整手機自適應）
+       ========================================================================== */
+    .about-radial-stage {
+      position: relative;
+      max-width: 900px;
+      min-height: 460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radial-connectors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-editorial);
+    }
+
+    .about-radial-stage.is-expanded .radial-connectors {
+      opacity: 1;
+    }
+
+    .center-avatar-btn {
+      position: relative;
+      z-index: 20;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background-color: var(--bg-white);
+      border: 2px solid var(--ink-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 36px -10px rgba(17, 17, 17, 0.16);
+      cursor: pointer;
+    }
+
+    .center-avatar-btn:hover {
+      box-shadow: 0 22px 44px -10px rgba(17, 17, 17, 0.22), 0 0 0 4px var(--accent-lime);
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 9999px;
+      border: 1.5px dashed var(--accent-lime);
+      animation: avatarPulse 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes avatarPulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    .satellite-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.35);
+      transition: transform 0.62s var(--ease-spring), opacity 0.4s ease;
+    }
+
+    .about-radial-stage.is-expanded .satellite-node {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .about-radial-stage.is-expanded .sat-tl {
+      transform: translate(calc(-50% - 215px), calc(-50% - 120px)) scale(1);
+      transition-delay: 0.04s;
+    }
+
+    .about-radial-stage.is-expanded .sat-tr {
+      transform: translate(calc(-50% + 215px), calc(-50% - 120px)) scale(1);
+      transition-delay: 0.1s;
+    }
+
+    .about-radial-stage.is-expanded .sat-bl {
+      transform: translate(calc(-50% - 215px), calc(-50% + 120px)) scale(1);
+      transition-delay: 0.16s;
+    }
+
+    .about-radial-stage.is-expanded .sat-br {
+      transform: translate(calc(-50% + 215px), calc(-50% + 120px)) scale(1);
+      transition-delay: 0.22s;
+    }
+
+    .satellite-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--ink-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(17, 17, 17, 0.14);
+      transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .satellite-node:hover .satellite-avatar,
+    .satellite-node.is-focused .satellite-avatar {
+      background-color: var(--accent-lime);
+      box-shadow: 0 14px 28px -8px rgba(17, 17, 17, 0.22);
+    }
+
+    .speech-bubble {
+      position: relative;
+      width: 224px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--bg-white);
+      border: 1.5px solid rgba(17, 17, 17, 0.16);
+      box-shadow: 0 12px 28px -10px rgba(17, 17, 17, 0.12);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s var(--ease-editorial);
+      cursor: pointer;
+    }
+
+    /* 對話框小尾巴（指向對應的衛星頭像） */
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      background-color: var(--bg-white);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* 左側對話框：尾巴向右指向右側頭像 */
+    .speech-bubble.bubble-left::after {
+      right: -7px;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.16);
+      border-right: 1.5px solid rgba(17, 17, 17, 0.16);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    /* 右側對話框：尾巴向左指向左側頭像 */
+    .speech-bubble.bubble-right::after {
+      left: -7px;
+      border-bottom: 1.5px solid rgba(17, 17, 17, 0.16);
+      border-left: 1.5px solid rgba(17, 17, 17, 0.16);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .satellite-node:hover .speech-bubble,
+    .satellite-node.is-focused .speech-bubble {
+      border-color: var(--ink-black);
+      box-shadow: 0 16px 32px -10px rgba(17, 17, 17, 0.18), 0 0 0 2px var(--accent-lime);
+      transform: translateY(-2px);
+    }
+
+    .satellite-node:hover .speech-bubble::after,
+    .satellite-node.is-focused .speech-bubble::after {
+      border-color: var(--ink-black);
+    }
+
+    /* 手機與平板直式：改為乾淨的垂直手風琴展開列表，避免重疊或超出螢幕 */
+    @media (max-width: 820px) {
+      .about-radial-stage {
+        min-height: 170px;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 12px 0;
+      }
+      .about-radial-stage.is-expanded {
+        gap: 14px;
+      }
+      .radial-connectors {
+        display: none;
+      }
+      .center-avatar-btn {
+        width: 108px;
+        height: 108px;
+        margin-bottom: 4px;
+      }
+      .satellite-node {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: 440px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+        transition: max-height 0.45s var(--ease-editorial), opacity 0.35s ease, transform 0.42s var(--ease-editorial);
+      }
+      /* 讓原本在左側的節點於手機版反轉順序，確保所有頭像統一靠左對齊 */
+      .satellite-node.sat-tl,
+      .satellite-node.sat-bl {
+        flex-direction: row-reverse;
+      }
+      .about-radial-stage.is-expanded .satellite-node,
+      .about-radial-stage.is-expanded .sat-tl,
+      .about-radial-stage.is-expanded .sat-tr,
+      .about-radial-stage.is-expanded .sat-bl,
+      .about-radial-stage.is-expanded .sat-br {
+        max-height: 240px;
+        overflow: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .satellite-avatar {
+        width: 54px;
+        height: 54px;
+      }
+      .speech-bubble {
+        width: auto;
+        flex: 1;
+        padding: 12px 14px;
+      }
+      /* 手機版所有頭像都在左側，統一讓對話框小尾巴指向左側 */
+      .speech-bubble.bubble-left::after {
+        right: auto;
+        left: -7px;
+        border-top: none;
+        border-right: none;
+        border-bottom: 1.5px solid rgba(17, 17, 17, 0.16);
+        border-left: 1.5px solid rgba(17, 17, 17, 0.16);
+      }
+      .satellite-node:hover .speech-bubble.bubble-left::after,
+      .satellite-node.is-focused .speech-bubble.bubble-left::after {
+        border-color: var(--ink-black);
+      }
+    }
+
+    /* ==========================================================================
+       全螢幕 PDF 閱讀器覆蓋層（含完整手機自適應：100dvh 與獨立單欄滾動）
+       ========================================================================== */
+    .flipbook-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: #F2F3F0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97);
+      transition: opacity 0.42s var(--ease-editorial), transform 0.42s var(--ease-editorial);
+      overflow: hidden;
+    }
+    .flipbook-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .zoom-pan-layer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.35s var(--ease-editorial);
+      will-change: transform;
+    }
+    .zoom-pan-layer.is-dragging {
+      transition: none;
+      cursor: grabbing !important;
+    }
+
+    .magazine-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--bg-white);
+      overflow: hidden;
+    }
+    .spread-frame-border {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      pointer-events: none;
+      z-index: 40;
+    }
+    .center-fold-line {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(17, 17, 17, 0) 0%,
+        rgba(17, 17, 17, 0.025) 45%,
+        rgba(17, 17, 17, 0.08) 50%,
+        rgba(17, 17, 17, 0.025) 55%,
+        rgba(17, 17, 17, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 38;
+    }
+    .spreads-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s var(--ease-editorial);
+      will-change: transform;
+    }
+    .spread-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+      background-color: var(--bg-white);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* 桌面版跨頁大圖裁切對接 */
+    .panoramic-left-half {
+      position: relative;
+      width: 200%;
+      height: 100%;
+      left: 0;
+    }
+    .panoramic-right-half {
+      position: relative;
+      width: 200%;
+      height: 100%;
+      left: -100%;
+    }
+
+    /* 手機版翻頁書優化：避免雙頁高度擠壓與跨頁大圖被腰斬 */
+    @media (max-width: 767px) {
+      .spread-frame-border {
+        inset: 8px;
+      }
+      .spread-slide {
+        display: block !important;
+        padding-bottom: 84px; /* 預留底部工具列安全空間，避免文字被遮擋 */
+      }
+      .panoramic-left-half {
+        width: 100%;
+        left: 0;
+      }
+    }
+
+    /* 縮圖總覽抽屜 */
+    .thumbnail-drawer {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 230;
+      width: min(700px, 92vw);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      box-shadow: 0 20px 44px -10px rgba(17, 17, 17, 0.16);
+      border-radius: 6px;
+      padding: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-editorial);
+    }
+    .thumbnail-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       繪圖委託頁：凸面魚眼 3D 透視範例展示牆 (Convex Fisheye 3D Showcase)
+       ========================================================================== */
+    .curved-stage {
+      perspective: 880px;
+      overflow: hidden;
+      background-color: var(--bg-white);
+      background-image:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(200, 230, 25, 0.16) 0%, rgba(255, 255, 255, 0) 68%),
+        linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .curved-carousel {
+      position: relative;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .curved-carousel:active {
+      cursor: grabbing;
+    }
+    .curved-card {
+      position: absolute;
+      width: 248px;
+      height: 320px;
+      border-radius: 12px;
+      background-color: var(--bg-white);
+      border: 1.5px solid rgba(17, 17, 17, 0.14);
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.68s var(--ease-editorial), opacity 0.5s ease, box-shadow 0.4s ease, border-color 0.35s ease;
+      box-shadow: 0 22px 46px -14px rgba(17, 17, 17, 0.16);
+      user-select: none;
+    }
+    .curved-card.is-instant {
+      transition: none !important;
+    }
+    .curved-card.is-hover-tilting {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+    .curved-card:hover {
+      border-color: var(--ink-black);
+      box-shadow: 0 28px 54px -10px rgba(17, 17, 17, 0.24), 0 0 0 3px var(--accent-lime);
+    }
+    .curved-card.is-center {
+      border: 2px solid var(--ink-black);
+      box-shadow: 0 26px 56px -12px rgba(17, 17, 17, 0.22), 0 0 0 3.5px var(--accent-lime);
+    }
+    .curved-card-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s var(--ease-editorial);
+    }
+    .curved-card:hover .curved-card-inner {
+      transform: scale(1.13);
+    }
+    .curved-card-meta {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      transform: translateY(4px);
+      transition: transform 0.38s var(--ease-editorial), background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .curved-card:hover .curved-card-meta,
+    .curved-card.is-center .curved-card-meta {
+      transform: translateY(0);
+      border-color: var(--ink-black);
+    }
+    .curved-card:hover .curved-card-meta {
+      background-color: var(--accent-lime);
+    }
+
+    @media (max-width: 640px) {
+      .curved-carousel { height: 290px; }
+      .curved-card { width: 176px; height: 232px; }
+    }
+
+    /* ==========================================================================
+       常見問題收縮選單 (FAQ Accordion)
+       ========================================================================== */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.36s var(--ease-editorial), padding 0.3s ease;
+    }
+    .faq-item.is-open .faq-content {
+      max-height: 260px;
+    }
+    .faq-icon {
+      transition: transform 0.3s var(--ease-editorial);
+    }
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* 色塊圖片佔位懸停微動態 */
+    .artwork-block {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .artwork-block-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.68s var(--ease-editorial);
+      will-change: transform;
+    }
+    .artwork-block:hover .artwork-block-inner,
+    .group:hover .artwork-block-inner {
+      transform: scale(1.14);
+    }
+
+    /* ==========================================================================
+       委託頁面專用公告跑馬燈（黃綠底白字）
+       ========================================================================== */
+    .commission-marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background-color: #C8E619;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      user-select: none;
+      font-family: 'Noto Sans TC', 'Space Grotesk', sans-serif;
+    }
+
+    .commission-marquee-track {
+      display: inline-flex;
+      width: max-content;
+      align-items: center;
+      padding: 12px 0;
+      animation: commissionMarqueeScroll 24s linear infinite;
+      will-change: transform;
+    }
+
+    .commission-marquee-wrap:hover .commission-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .commission-marquee-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding-right: 2.5rem;
+    }
+
+    .commission-marquee-item {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .commission-marquee-dot {
+      font-size: 0.625rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes commissionMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .commission-marquee-track,
+      .marquee-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 桌面版自訂黃綠色游標跟隨點（支援狀態文字標籤） -->
+  <div id="cursor-dot" class="cursor-follower hidden md:flex">
+    <span id="cursor-label" class="cursor-label"></span>
+  </div>
+
+  <!-- ========================================================================
+       固定頂部導覽列 (Fixed Top Header)
+       左側個人可替換圖片圖標 + 搜尋欄 + 四大分頁標籤 (主頁 / fanart / 繪圖委託 / 聯絡)
+       ======================================================================== -->
+  <header id="global-header" class="fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] z-50">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- 左側：個人品牌可替換圖片圖標 + 品牌名稱 -->
+      <button type="button" data-nav="home" class="nav-trigger flex items-center gap-2 sm:gap-2.5 group interactive-hover text-left shrink-0">
+        <!-- ==================================================================
+             【圖片替換區 00：左側個人品牌圖標】
+             - 建議尺寸：120 × 120 px (正方形 PNG/SVG 透明底或圓角圖標)
+             - 替換方法：直接將下方 <img> 的 src="..." 改成你的個人圖標路徑
+               例如：src="images/my-logo.png"
+             ================================================================== -->
+        <div class="w-9 h-9 rounded-md bg-[#F7F7F5] border border-[#111111]/15 flex items-center justify-center overflow-hidden group-hover:border-[#111111] group-hover:bg-[#C8E619] transition-colors shrink-0">
+          <img
+            src="images/icon/gaogao.png"
+            alt="糕糕 STUDIO 圖標"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/120x120/C8E619/111111?text=糕糕';"
+          />
+        </div>
+        <div class="leading-none">
+          <span class="font-display text-sm font-semibold tracking-tight text-[#111111] block whitespace-nowrap">糕糕 STUDIO</span>
+          <span class="hidden sm:block text-[10px] tracking-[0.16em] text-[#666666] uppercase whitespace-nowrap">ART &amp; PORTFOLIO</span>
+        </div>
+      </button>
+
+      <!-- 中間/右側：固定搜尋欄 + 分頁標籤 -->
+      <div class="flex items-center gap-2 sm:gap-5 min-w-0">
+        <!-- 固定搜尋欄（手機版自動收斂寬度避免擠壓） -->
+        <div class="relative min-w-0">
+          <div class="flex items-center bg-[#F7F7F5] border border-[#E5E5E5] focus-within:border-[#111111] focus-within:bg-white rounded-full px-2.5 sm:px-3 py-1.5 transition-all w-32 sm:w-52 md:w-60">
+            <svg class="w-3.5 h-3.5 text-[#666666] mr-1.5 sm:mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input id="global-search-input" type="text" placeholder="搜尋作品、委託..."
+              class="w-full min-w-0 bg-transparent text-xs text-[#111111] placeholder-[#9A9C98] focus:outline-none" autocomplete="off" />
+            <button id="clear-search-btn" type="button" class="hidden text-[10px] text-[#666666] hover:text-[#111111] ml-1 shrink-0">✕</button>
+          </div>
+
+          <!-- 即時搜尋結果下拉清單 -->
+          <div id="search-dropdown" class="hidden absolute right-0 mt-2 w-[min(19rem,88vw)] sm:w-80 bg-white border border-[#111111]/15 rounded-lg shadow-xl overflow-hidden z-50">
+            <div class="px-3 py-2 bg-[#F7F7F5] border-b border-[#E5E5E5] flex items-center justify-between text-[10px] tracking-[0.15em] text-[#666666] uppercase">
+              <span>SEARCH RESULTS / 搜尋結果</span>
+              <span id="search-count">0 筆</span>
+            </div>
+            <div id="search-results-list" class="max-h-72 overflow-y-auto divide-y divide-[#F0F0EE]"></div>
+          </div>
+        </div>
+
+        <!-- 桌面版分頁標籤 (主頁 / fanart / 繪圖委託 / 聯絡) -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="主導覽分頁">
+          <button type="button" data-nav="home"
+            class="nav-tab nav-trigger px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all interactive-hover bg-[#C8E619] text-[#111111]">
+            主頁
+          </button>
+          <button type="button" data-nav="fanart"
+            class="nav-tab nav-trigger px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all interactive-hover text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F5]">
+            fanart
+          </button>
+          <button type="button" data-nav="commission"
+            class="nav-tab nav-trigger px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all interactive-hover text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F5]">
+            繪圖委託
+          </button>
+          <button type="button" data-nav="contact"
+            class="nav-tab nav-trigger px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider transition-all interactive-hover text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F5]">
+            聯絡
+          </button>
+        </nav>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden w-9 h-9 rounded-md border border-[#E5E5E5] flex items-center justify-center text-[#111111] shrink-0" aria-label="開啟選單">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉分頁選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#E5E5E5] px-4 py-3 space-y-1.5 shadow-md">
+      <button type="button" data-nav="home" class="nav-tab-mobile nav-trigger w-full text-left px-3 py-2.5 rounded-md text-xs font-medium bg-[#C8E619] text-[#111111]">主頁</button>
+      <button type="button" data-nav="fanart" class="nav-tab-mobile nav-trigger w-full text-left px-3 py-2.5 rounded-md text-xs font-medium text-[#666666]">fanart</button>
+      <button type="button" data-nav="commission" class="nav-tab-mobile nav-trigger w-full text-left px-3 py-2.5 rounded-md text-xs font-medium text-[#666666]">繪圖委託</button>
+      <button type="button" data-nav="contact" class="nav-tab-mobile nav-trigger w-full text-left px-3 py-2.5 rounded-md text-xs font-medium text-[#666666]">聯絡</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE 1：主頁 (HOME)
+       ======================================================================== -->
+  <section id="view-home" class="page-view is-active">
+    <!-- 1. 跑馬燈 (最新上架) -->
+    <div class="marquee-wrap">
+      <div class="marquee-track text-xs tracking-[0.14em] text-[#111111]">
+        <span class="inline-flex items-center gap-2"><span class="px-2 py-0.5 lime-badge text-[10px]">NEW</span> 2026 最新上架：《植物光影秩序》系列數位作品集</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>繪圖委託 2026 Q4—2027 Q1 排單資訊請見委託頁</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>FANART ARCHIVE 新增 2026 同人插畫 3 件</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>歡迎點擊下方封面進入全螢幕翻頁書閱覽</span>
+        <span class="text-[#C8E619]">●</span>
+        <!-- 重複一組以達成無縫滾動 -->
+        <span class="inline-flex items-center gap-2"><span class="px-2 py-0.5 lime-badge text-[10px]">NEW</span> 2026 最新上架：《植物光影秩序》系列數位作品集</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>繪圖委託 2026 Q4—2027 Q1 排單資訊請見委託頁</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>FANART ARCHIVE 新增 2026 同人插畫 3 件</span>
+        <span class="text-[#C8E619]">●</span>
+        <span>歡迎點擊下方封面進入全螢幕翻頁書閱覽</span>
+        <span class="text-[#C8E619]">●</span>
+      </div>
+    </div>
+
+    <!-- 1.5 主頁編輯導言大標題區 -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24 border-b border-[#E5E5E5]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div class="lg:col-span-8 space-y-5 sm:space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 lime-badge text-[10px] font-display tracking-[0.22em] uppercase">ISSUE 2024—2026</span>
+            <span class="font-display text-[11px] tracking-[0.18em] text-[#666666] uppercase">ILLUSTRATION &amp; VISUAL ARCHIVE</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#111111] leading-[1.06]">
+            QUIET FORMS,<br />
+            <span class="inline-block px-2.5 bg-[#C8E619] text-[#111111] mt-1">VIVID LIGHT.</span>
+          </h1>
+
+          <p class="text-base sm:text-xl font-medium text-[#111111] tracking-wide pt-1">
+            糕糕 STUDIO — 個人插畫作品集與繪圖委託空間
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5 lg:pb-1">
+          <div class="w-10 h-1 bg-[#C8E619]"></div>
+          <p class="text-xs sm:text-sm text-[#666666] leading-relaxed">
+            這裡收錄 糕糕 的同人插畫檔案與委託案例。歡迎使用搜尋功能查找資訊，請享受翻閱作品的過程～
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E5E5E5] text-[11px] font-display tracking-[0.14em] text-[#666666] uppercase">
+            <span>TAIWAN / FANART / COMMISSION</span>
+            <a href="#portfolio-section" class="inline-flex items-center gap-1.5 text-[#111111] font-semibold hover:text-[#666666] transition-colors interactive-hover" data-cursor="SCROLL">
+              <span>SCROLL TO ARCHIVE</span>
+              <span class="inline-block animate-bounce">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Portfolio 翻頁書案例區 -->
+    <div id="portfolio-section" class="max-w-6xl mx-auto px-4 sm:px-8 pt-14 pb-16 sm:pt-16 sm:pb-20 border-b border-[#E5E5E5] scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#C8E619]"></span>
+            <span class="font-display text-[11px] tracking-[0.22em] text-[#666666] uppercase">FEATURED ARCHIVE</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#111111]">
+            PORTFOLIO <span class="font-normal text-[#666666] text-lg sm:text-2xl ml-1">/ 作品集翻頁書</span>
+          </h2>
+        </div>
+        <p class="text-xs text-[#666666] max-w-sm leading-relaxed">
+          採用線上數位刊物閱覽體驗，點擊下方封面即可平滑展開至全螢幕閱覽模式，支援左右滑動、縮放檢視與縮圖總覽。
+        </p>
+      </div>
+
+      <!-- 置中直立雜誌封面 -->
+      <div class="flex flex-col items-center justify-center py-4">
+        <div id="open-flipbook-trigger" class="cover-book-card sway-interactive p-5 sm:p-8 flex flex-col justify-between interactive-hover" data-cursor="OPEN" role="button" tabindex="0" aria-label="點擊展開全螢幕作品集翻頁書">
+          <div class="flex items-center justify-between text-[11px] font-display tracking-[0.2em] text-[#666666] uppercase">
+            <span>2024—2026</span>
+            <span class="px-2 py-0.5 lime-badge text-[10px]">ISSUE 01</span>
+          </div>
+
+          <!-- 【圖片替換區 01：作品集封面主圖】建議尺寸 720 × 900 px -->
+          <div class="flex-1 min-h-0 my-4 sm:my-5 border border-[#111111]/12 artwork-block bg-[#FDF0FF]">
+            <img
+              src="images/林克.PNG"
+              alt="糕糕 STUDIO 作品集封面"
+              class="artwork-block-inner absolute inset-0 w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/720x900/F4F5F0/111111?text=COVER+ARTWORK';"
+            />
+          </div>
+
+          <div class="border-t border-[#111111]/12 pt-3 flex items-end justify-between">
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#111111] leading-none">PORTFOLIO</p>
+              <p class="text-[11px] text-[#666666] mt-1">糕糕 STUDIO / Art Projects</p>
+            </div>
+            <span class="font-display text-xs font-semibold text-[#111111]">↗</span>
+          </div>
+        </div>
+
+        <button type="button" id="open-flipbook-btn-sub" class="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#111111]/15 hover:border-[#111111] hover:bg-[#C8E619] text-xs font-medium transition-all interactive-hover">
+          <span>CLICK TO READ / 點擊展開全螢幕閱覽</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. 關於我 (About Me) — 中心頭像點擊彈出四個頭像 + 對話框 -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16">
+      <div class="text-center mb-8">
+        <span class="px-2.5 py-0.5 lime-badge text-[10px] font-display tracking-[0.2em] uppercase">INTERACTIVE PROFILE</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111] mt-2">
+          ABOUT ME <span class="font-normal text-[#666666] text-lg">/ 關於我</span>
+        </h2>
+        <p id="about-hint" class="text-xs text-[#666666] mt-2">
+          點擊圖標，更認識我！
+        </p>
+      </div>
+
+      <!-- 放射狀彈出互動舞台（手機版自動轉為垂直展開卡片） -->
+      <div id="about-radial-stage" class="about-radial-stage">
+        <!-- 桌面版背景虛線連接線 -->
+        <svg class="radial-connectors" viewBox="0 0 900 460" preserveAspectRatio="none">
+          <line x1="450" y1="230" x2="240" y2="115" stroke="#C8E619" stroke-width="1.8" stroke-dasharray="5 5" />
+          <line x1="450" y1="230" x2="660" y2="115" stroke="#C8E619" stroke-width="1.8" stroke-dasharray="5 5" />
+          <line x1="450" y1="230" x2="240" y2="345" stroke="#C8E619" stroke-width="1.8" stroke-dasharray="5 5" />
+          <line x1="450" y1="230" x2="660" y2="345" stroke="#C8E619" stroke-width="1.8" stroke-dasharray="5 5" />
+        </svg>
+
+        <!-- 中心插畫人頭按鈕 -->
+        <button id="center-avatar-trigger" type="button" class="center-avatar-btn sway-interactive interactive-hover" data-cursor="CLICK" aria-expanded="false" aria-label="點擊展開關於我四個對話節點">
+          <span class="pulse-ring"></span>
+          <!-- 【圖片替換區 02：關於我 — 中心插畫人頭】建議 240 × 240 px -->
+          <div class="w-full h-full rounded-full overflow-hidden bg-[#F7F7F5] flex items-center justify-center">
+            <img
+              src="images/icon/gaogao.png"
+              alt="糕糕 中心插畫頭像"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/240x240/C8E619/111111?text=糕糕';"
+            />
+          </div>
+          <span class="absolute -bottom-2.5 px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[10px] tracking-wider">
+            CLICK ME
+          </span>
+        </button>
+
+        <!-- 衛星 1（左上）：同人插圖 -->
+        <div class="satellite-node sat-tl" data-sat="fanart">
+          <div class="speech-bubble bubble-left text-left">
+            <span class="inline-block px-2 py-0.5 lime-badge text-[10px] rounded-sm mb-1">同人插圖</span>
+            <p class="text-[11px] text-[#333333] leading-relaxed">
+              平時熱愛繪製動畫、漫畫、遊戲和 VTuber 的同人創作，主要活躍於 Threads、FB。
+            </p>
+            <button type="button" data-nav="fanart" class="nav-trigger mt-2 text-[10px] font-medium text-[#111111] underline decoration-[#C8E619] decoration-2 underline-offset-2 hover:text-[#666666]">
+              前往 fanart 檔案 →
+            </button>
+          </div>
+          <div class="satellite-avatar overflow-hidden" title="同人插圖">
+            <!-- 【圖片替換區 03：衛星頭像 1 — 同人插圖】 -->
+            <img
+              src="images/icon/gaogao5.png"
+              alt="同人插圖頭像"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.src='https://placehold.co/160x160/C8E619/111111?text=01';"
+            />
+          </div>
+        </div>
+
+        <!-- 衛星 2（右上）：可以稱呼我為: 糕糕 -->
+        <div class="satellite-node sat-tr" data-sat="name">
+          <div class="satellite-avatar overflow-hidden" title="可以稱呼我為: 糕糕">
+            <!-- 【圖片替換區 04：衛星頭像 2 — 可以稱呼我為: 糕糕】 -->
+            <img
+              src="images/icon/gaogao3.png"
+              alt="可以稱呼我為 糕糕 頭像"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.src='https://placehold.co/160x160/C8E619/111111?text=02';"
+            />
+          </div>
+          <div class="speech-bubble bubble-right text-left">
+            <span class="inline-block px-2 py-0.5 lime-badge text-[10px] rounded-sm mb-1">可以稱呼我為: 糕糕</span>
+            <p class="text-[11px] text-[#333333] leading-relaxed">
+              嗨！我是 糕糕，目前的身分為業餘同人畫家和大學生，擅長的風格為厚塗、插畫、鮮豔的配色和光影。
+            </p>
+          </div>
+        </div>
+
+        <!-- 衛星 3（左下）：委託 -->
+        <div class="satellite-node sat-bl" data-sat="commission">
+          <div class="speech-bubble bubble-left text-left">
+            <span class="inline-block px-2 py-0.5 lime-badge text-[10px] rounded-sm mb-1">委託</span>
+            <p class="text-[11px] text-[#333333] leading-relaxed">
+              開放頭像、立繪、插圖與商業合作，請參考委託分頁內的流程與溝通細節。
+            </p>
+            <button type="button" data-nav="commission" class="nav-trigger mt-2 text-[10px] font-medium text-[#111111] underline decoration-[#C8E619] decoration-2 underline-offset-2 hover:text-[#666666]">
+              查看委託價目與流程 →
+            </button>
+          </div>
+          <div class="satellite-avatar overflow-hidden" title="委託">
+            <!-- 【圖片替換區 05：衛星頭像 3 — 委託】 -->
+            <img
+              src="images/icon/gaogao2.png"
+              alt="委託頭像"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.src='https://placehold.co/160x160/C8E619/111111?text=03';"
+            />
+          </div>
+        </div>
+
+        <!-- 衛星 4（右下）：興趣 -->
+        <div class="satellite-node sat-br" data-sat="hobby">
+          <div class="satellite-avatar overflow-hidden" title="興趣">
+            <!-- 【圖片替換區 06：衛星頭像 4 — 興趣】 -->
+            <img
+              src="images/icon/gaogao4.png"
+              alt="興趣頭像"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.src='https://placehold.co/160x160/C8E619/111111?text=04';"
+            />
+          </div>
+          <div class="speech-bubble bubble-right text-left">
+            <span class="inline-block px-2 py-0.5 lime-badge text-[10px] rounded-sm mb-1">興趣</span>
+            <p class="text-[11px] text-[#333333] leading-relaxed">
+              看漫畫、看電影、玩遊戲、健身！歡迎在各社群軟體和我交流 :)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 2：fanart (同人創作檔案)
+       ======================================================================== -->
+  <section id="view-fanart" class="page-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E5E5E5] pb-6 mb-6 gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 lime-badge text-[10px] font-display tracking-[0.2em] uppercase">GALLERY ARCHIVE</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111] mt-2">
+            FANART <span class="font-normal text-[#666666] text-xl">/ 同人創作檔案</span>
+          </h1>
+        </div>
+        <p class="font-display text-xs text-[#666666]">
+          顯示 <span id="fanart-count" class="font-semibold text-[#111111]">9</span> 件作品
+        </p>
+      </div>
+
+      <!-- 年份篩選與 Tag 篩選工具列 -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[11px] tracking-[0.15em] text-[#666666] uppercase mr-1">年份篩選:</span>
+          <button type="button" data-year="all" class="year-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-[#111111] text-white transition-all interactive-hover">全部年份</button>
+          <button type="button" data-year="2026" class="year-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F7F5] text-[#666666] hover:text-[#111111] transition-all interactive-hover">2026</button>
+          <button type="button" data-year="2025" class="year-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F7F5] text-[#666666] hover:text-[#111111] transition-all interactive-hover">2025</button>
+          <button type="button" data-year="2024" class="year-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F7F7F5] text-[#666666] hover:text-[#111111] transition-all interactive-hover">2024</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-tag="all" class="tag-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-[#C8E619] text-[#111111] border border-[#111111]/15 transition-all interactive-hover">#全部</button>
+          <button type="button" data-tag="persona" class="tag-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-[#666666] border border-[#E5E5E5] hover:border-[#111111] transition-all interactive-hover">#persona</button>
+          <button type="button" data-tag="zelda" class="tag-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-[#666666] border border-[#E5E5E5] hover:border-[#111111] transition-all interactive-hover">#zelda</button>
+          <button type="button" data-tag="VTuber" class="tag-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-[#666666] border border-[#E5E5E5] hover:border-[#111111] transition-all interactive-hover">#VTuber</button>
+          <button type="button" data-tag="jojo" class="tag-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-[#666666] border border-[#E5E5E5] hover:border-[#111111] transition-all interactive-hover">#JOJO</button>
+        </div>
+      </div>
+
+      <div id="fanart-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="fanart-empty" class="hidden py-20 text-center border border-dashed border-[#E5E5E5] rounded-lg">
+        <p class="text-sm text-[#666666]">找不到符合目前篩選條件的作品。</p>
+        <button id="reset-fanart-filters" type="button" class="mt-3 px-4 py-1.5 rounded-full lime-badge text-xs">重設全部篩選</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 3：繪圖委託 (COMMISSION)
+       ======================================================================== -->
+  <section id="view-commission" class="page-view">
+    <!-- 委託頁面專屬公告跑馬燈 -->
+    <div class="commission-marquee-wrap" role="region" aria-label="委託狀態公告跑馬燈">
+      <div class="commission-marquee-track">
+        <div class="commission-marquee-group">
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot" aria-hidden="true">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot" aria-hidden="true">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot" aria-hidden="true">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot" aria-hidden="true">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot" aria-hidden="true">●</span>
+        </div>
+        <div class="commission-marquee-group" aria-hidden="true">
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot">●</span>
+          <span class="commission-marquee-item">【目前委託暫無開放】</span>
+          <span class="commission-marquee-dot">●</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 上方範例展示：凸面魚眼 3D 透視畫廊 -->
+    <div class="curved-stage border-b border-[#E5E5E5] pt-10 pb-12 sm:pt-12 sm:pb-14 px-4">
+      <div class="max-w-6xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 mb-2">
+          <span class="w-2 h-2 rounded-full bg-[#C8E619]"></span>
+          <span class="font-display text-[11px] tracking-[0.22em] text-[#666666] uppercase">COMMISSION SHOWCASE</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#111111]">
+          繪圖委託範例展示
+        </h1>
+
+        <div class="relative mt-6 max-w-6xl mx-auto">
+          <button id="curved-prev" type="button" data-cursor="PREV" class="absolute left-0 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#111111]/20 hover:bg-[#C8E619] hover:border-[#111111] flex items-center justify-center shadow-md transition-all interactive-hover" aria-label="上一張範例">
+            ←
+          </button>
+
+          <div id="curved-carousel" class="curved-carousel" data-cursor="DRAG"></div>
+
+          <button id="curved-next" type="button" data-cursor="NEXT" class="absolute right-0 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border border-[#111111]/20 hover:bg-[#C8E619] hover:border-[#111111] flex items-center justify-center shadow-md transition-all interactive-hover" aria-label="下一張範例">
+            →
+          </button>
+        </div>
+
+        <div id="curved-dots" class="mt-4 flex items-center justify-center gap-2"></div>
+
+        <div class="mt-5 max-w-lg mx-auto">
+          <p id="curved-active-title" class="font-display text-base font-semibold text-[#111111]">範例 03 — 半身立繪（氛圍光影）</p>
+          <p id="curved-active-desc" class="text-xs text-[#666666] mt-1.5">
+            左右拖曳或點擊側邊卡片可沿弧線流暢切換，點擊中央卡片可放大查看完稿細節。
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <a href="#pricing-section" class="sway-interactive px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-[#C8E619] hover:text-[#111111] transition-colors interactive-hover">
+              查看價目表
+            </a>
+            <button type="button" data-nav="contact" class="nav-trigger sway-interactive px-5 py-2.5 rounded-full bg-white border border-[#111111]/20 text-[#111111] text-xs font-medium hover:border-[#111111] transition-colors interactive-hover">
+              前往聯絡預約 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12 space-y-16">
+      <!-- 2. 項目下拉選單 & 價錢細節 -->
+      <div id="pricing-section" class="scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#E5E5E5]">
+          <div>
+            <span class="px-2 py-0.5 lime-badge text-[10px] font-display tracking-[0.18em] uppercase">PRICING</span>
+            <h2 class="font-display text-2xl font-semibold text-[#111111] mt-1.5">價錢細節與項目篩選</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="commission-item-select" class="text-xs text-[#666666]">選擇委託項目：</label>
+            <select id="commission-item-select"
+              class="px-3.5 py-2 rounded-md border border-[#111111]/20 bg-white text-xs font-medium text-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer">
+              <option value="all">全部項目</option>
+              <option value="avatar">頭像插畫</option>
+              <option value="halfbody">半身立繪</option>
+              <option value="fullscene">全身背景插圖</option>
+              <option value="commercial">商業插圖</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="pricing-card p-5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] transition-all flex flex-col justify-between" data-category="avatar">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display text-xs text-[#666666]">01 / AVATAR</span>
+                <span class="px-2 py-0.5 lime-badge text-[11px] font-display">NT$ 700 起</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#111111]">頭像插畫</h3>
+              <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">
+                胸上構圖，適合社群頭像、個人名片或直播小圖，附單色／極簡幾何底圖。
+              </p>
+              <ul class="mt-4 pt-3 border-t border-[#F0F0EE] space-y-1.5 text-[11px] text-[#666666]">
+                <li>• 規格：2000 × 2000 px (300dpi)</li>
+                <li>• 工期：約 5–7 個工作天</li>
+                <li>• 修改：草稿階段免費微調 2 次</li>
+              </ul>
+            </div>
+            <button type="button" data-nav="contact" class="nav-trigger mt-5 w-full py-2.5 rounded-md bg-[#F7F7F5] hover:bg-[#C8E619] text-xs font-medium text-[#111111] transition-colors">
+              詢問此項目 →
+            </button>
+          </div>
+
+          <div class="pricing-card p-5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] transition-all flex flex-col justify-between" data-category="halfbody">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display text-xs text-[#666666]">02 / HALF BODY</span>
+                <span class="px-2 py-0.5 lime-badge text-[11px] font-display">NT$ 1000 起</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#111111]">半身插圖</h3>
+              <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">
+                腰部以上至胸構圖，以角色本身為主。
+              </p>
+              <ul class="mt-4 pt-3 border-t border-[#F0F0EE] space-y-1.5 text-[11px] text-[#666666]">
+                <li>• 規格：2400 × 3000 px (300dpi) 依照溝通配合修改</li>
+                <li>• 工期：約 10–14 個工作天</li>
+                <li>• 修改：草稿 2 次 + 完稿調色 1 次</li>
+              </ul>
+            </div>
+            <button type="button" data-nav="contact" class="nav-trigger mt-5 w-full py-2.5 rounded-md bg-[#F7F7F5] hover:bg-[#C8E619] text-xs font-medium text-[#111111] transition-colors">
+              詢問此項目 →
+            </button>
+          </div>
+
+          <div class="pricing-card p-5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] transition-all flex flex-col justify-between" data-category="fullscene">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display text-xs text-[#666666]">03 / FULL SCENE</span>
+                <span class="px-2 py-0.5 lime-badge text-[11px] font-display">NT$ 2000 起</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#111111]">全身背景插圖</h3>
+              <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">
+                完整敘事場景與角色互動，適合曲繪、小說封面、桌布與紀念視覺。
+              </p>
+              <ul class="mt-4 pt-3 border-t border-[#F0F0EE] space-y-1.5 text-[11px] text-[#666666]">
+                <li>• 規格：A4 / 4K 橫式或直式</li>
+                <li>• 工期：約 2–3 週</li>
+                <li>• 修改：草稿 2 次 + 色稿 1 次</li>
+              </ul>
+            </div>
+            <button type="button" data-nav="contact" class="nav-trigger mt-5 w-full py-2.5 rounded-md bg-[#F7F7F5] hover:bg-[#C8E619] text-xs font-medium text-[#111111] transition-colors">
+              詢問此項目 →
+            </button>
+          </div>
+
+          <div class="pricing-card p-5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] transition-all flex flex-col justify-between" data-category="commercial">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display text-xs text-[#666666]">04 / COMMERCIAL</span>
+                <span class="px-2 py-0.5 lime-badge text-[11px] font-display">專案報價</span>
+              </div>
+              <h3 class="text-base font-semibold text-[#111111]">商業插圖</h3>
+              <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">
+                品牌主視覺、出版書籍封面、展覽視覺與周邊授權，皆可開立報價單與合約。
+              </p>
+              <ul class="mt-4 pt-3 border-t border-[#F0F0EE] space-y-1.5 text-[11px] text-[#666666]">
+                <li>• 規格：依印刷與數位投放需求客製</li>
+                <li>• 工期：依專案時程討論</li>
+                <li>• 授權：提供分層 PSD 與授權合約</li>
+              </ul>
+            </div>
+            <button type="button" data-nav="contact" class="nav-trigger mt-5 w-full py-2.5 rounded-md bg-[#F7F7F5] hover:bg-[#C8E619] text-xs font-medium text-[#111111] transition-colors">
+              詢問此項目 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 委託流程 -->
+      <div>
+        <div class="mb-6">
+          <span class="px-2 py-0.5 lime-badge text-[10px] font-display tracking-[0.18em] uppercase">WORKFLOW</span>
+          <h2 class="font-display text-2xl font-semibold text-[#111111] mt-1.5">委託流程</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E5]">
+            <span class="font-display text-2xl font-bold text-[#111111] px-1.5 bg-[#C8E619]">01</span>
+            <h3 class="text-sm font-semibold text-[#111111] mt-3">詢價與排單</h3>
+            <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">透過聯絡頁面提供角色設定、構圖需求與使用用途，確認報價與交期後支付 50% 訂金。</p>
+          </div>
+          <div class="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E5]">
+            <span class="font-display text-2xl font-bold text-[#111111] px-1.5 bg-[#C8E619]">02</span>
+            <h3 class="text-sm font-semibold text-[#111111] mt-3">草稿確認</h3>
+            <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">繪製構圖與動態草稿，此階段可進行姿勢、表情與元素增減等較大幅度調整。</p>
+          </div>
+          <div class="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E5]">
+            <span class="font-display text-2xl font-bold text-[#111111] px-1.5 bg-[#C8E619]">03</span>
+            <h3 class="text-sm font-semibold text-[#111111] mt-3">完稿與色調微調</h3>
+            <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">上色完稿後提供帶浮水印預覽圖，可針對色溫、局部光影與小細節進行微調。</p>
+          </div>
+          <div class="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E5]">
+            <span class="font-display text-2xl font-bold text-[#111111] px-1.5 bg-[#C8E619]">04</span>
+            <h3 class="text-sm font-semibold text-[#111111] mt-3">交付檔案與結案</h3>
+            <p class="text-xs text-[#666666] mt-1.5 leading-relaxed">支付尾款後，以雲端連結交付高解析度無浮水印 PNG／JPG 完稿檔案。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 委託細節 / 合約細節 / 使用範圍 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-lg border border-[#E5E5E5] bg-white">
+          <div class="w-6 h-1 bg-[#C8E619] mb-3"></div>
+          <h3 class="font-display text-base font-semibold text-[#111111] mb-3">委託細節</h3>
+          <ul class="space-y-2 text-xs text-[#666666] leading-relaxed">
+            <li>• 交付檔案預設為 RGB 模式 PNG 檔，若有印刷 CMYK 需求請事先告知。</li>
+            <li>• 超過免費修改次數將依修改幅度酌收費用，驚喜包性質除設定畫錯外不另做修改。</li>
+            <li>• 急件（7 日內交稿）需加收總金額 30%–50% 急件費。</li>
+            <li>• 付款方式僅支援銀行轉帳。</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-lg border border-[#E5E5E5] bg-white">
+          <div class="w-6 h-1 bg-[#C8E619] mb-3"></div>
+          <h3 class="font-display text-base font-semibold text-[#111111] mb-3">合約細節</h3>
+          <ul class="space-y-2 text-xs text-[#666666] leading-relaxed">
+            <li>• 確認排單後需於 3 日內支付 50% 訂金，未入帳視同放棄排單。</li>
+            <li>• 草稿確認後若委託方單方面取消，訂金恕不退還。</li>
+            <li>• 商業案件皆可簽署正式著作權授權合約與保密協議 (NDA)。</li>
+            <li>• 創作者保留將非保密作品加上浮水印公開於作品集之權利。</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-lg border border-[#E5E5E5] bg-white">
+          <div class="w-6 h-1 bg-[#C8E619] mb-3"></div>
+          <h3 class="font-display text-base font-semibold text-[#111111] mb-3">使用範圍</h3>
+          <ul class="space-y-2 text-xs text-[#666666] leading-relaxed">
+            <li>• <strong>個人非商用</strong>：僅限個人收藏、社群頭像與非營利展示，公開請標註作者。</li>
+            <li>• <strong>商業授權</strong>：營利販售、周邊印製、頻道收益等需另行報價（約 ×2 起）。</li>
+            <li>• <strong>買斷規範</strong>：需買斷著作財產權請於詢價時提出。</li>
+            <li>• <strong>嚴禁事項</strong>：禁止將作品用於任何 AI 模型訓練或轉售。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. 常見問題 (FAQ Accordion) -->
+      <div>
+        <div class="mb-6">
+          <span class="px-2 py-0.5 lime-badge text-[10px] font-display tracking-[0.18em] uppercase">FAQ</span>
+          <h2 class="font-display text-2xl font-semibold text-[#111111] mt-1.5">常見問題</h2>
+        </div>
+
+        <div id="faq-list" class="divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left gap-4 interactive-hover">
+              <span class="text-sm font-medium text-[#111111]">Q1. 沒有完整的角色圖片設定，只有文字描述可以委託嗎？</span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-[#C8E619] text-[#111111] flex items-center justify-center font-display text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pb-4 text-xs text-[#666666] leading-relaxed">
+                可以的！您可以提供文字描述搭配幾張參考圖（如髮型、服裝風格、配色靈感），我們會在草稿階段一起確認細節；若涉及從零開始的原創角色設計，則會酌收角色設計費。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left gap-4 interactive-hover">
+              <span class="text-sm font-medium text-[#111111]">Q2. 完稿後可以要求不公開作品嗎？</span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-[#C8E619] text-[#111111] flex items-center justify-center font-display text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pb-4 text-xs text-[#666666] leading-relaxed">
+                若為延後公開（例如配合活動或生日），請事先告知公開日期即可，不另收費；若希望永久完全不公開於作品集，則需加收原價 50% 之買斷公開權費用。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left gap-4 interactive-hover">
+              <span class="text-sm font-medium text-[#111111]">Q3. 個人委託可以印製成少量自用明信片或徽章送朋友嗎？</span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-[#C8E619] text-[#111111] flex items-center justify-center font-display text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pb-4 text-xs text-[#666666] leading-relaxed">
+                20 份以內、無營利性質的親友自用印製是允許的！若有計畫於場次販售或線上預購，則屬於商業／同人營利用途，請於詢價時說明。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left gap-4 interactive-hover">
+              <span class="text-sm font-medium text-[#111111]">Q4. 繪製期間會定期回報進度嗎？</span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-[#C8E619] text-[#111111] flex items-center justify-center font-display text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pb-4 text-xs text-[#666666] leading-relaxed">
+                會的，標準報告進度包含「草稿確認」、「底色／色調確認」與「完稿預覽」，完成項目第一時間會主動寄送預覽圖供您核對。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between text-left gap-4 interactive-hover">
+              <span class="text-sm font-medium text-[#111111]">Q5. 是否接受 R18、機甲或寫實風格委託？</span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-[#C8E619] text-[#111111] flex items-center justify-center font-display text-sm shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pb-4 text-xs text-[#666666] leading-relaxed">
+                目前無此類型作品累積範例，尚未開放委託，感謝理解。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PAGE 4：聯絡 (連絡我 / CONTACT)
+       ======================================================================== -->
+  <section id="view-contact" class="page-view">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2.5 py-0.5 lime-badge text-[11px]">合作邀約</span>
+              <span class="px-2.5 py-0.5 border border-[#111111]/20 text-[11px] text-[#111111]">委託</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111] leading-tight">
+              讓我知道該如何幫助你
+            </h1>
+            <p class="text-xs sm:text-sm text-[#666666] mt-3 leading-relaxed">
+              無論是個人繪圖委託、品牌插畫合作或展覽邀約，歡迎填寫右側表單或直接來信，通常會於 1–2 個工作天內回覆。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-lg bg-[#F7F7F5] border border-[#E5E5E5] space-y-4">
+            <p class="font-display text-[11px] tracking-[0.2em] text-[#666666] uppercase">CONTACT INFO / 連絡資訊</p>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] text-[#666666]">電子信箱</p>
+                <p class="font-display text-sm font-medium text-[#111111] truncate">gaogao2297@gmail.com</p>
+              </div>
+              <button type="button" class="copy-email-trigger px-3 py-1.5 rounded-md lime-badge text-[11px] hover:brightness-95 transition-all interactive-hover shrink-0">
+                複製信箱
+              </button>
+            </div>
+            <div class="pt-3 border-t border-[#E5E5E5] text-xs text-[#666666] space-y-1">
+              <p>回覆時間：週一至週五 10:00 — 19:00 (GMT+8)</p>
+              <p>目前排單狀態：<span class="text-[#111111] font-medium">請見委託頁最新公告</span></p>
+            </div>
+          </div>
+
+          <!-- 社群媒體 -->
+          <div>
+            <p class="font-display text-[11px] tracking-[0.2em] text-[#666666] uppercase mb-3">SOCIAL MEDIA / 社群媒體</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <a href="https://www.instagram.com/yyyk.ora" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-md border border-[#E5E5E5] hover:border-[#111111] hover:bg-[#F7F7F5] flex items-center justify-between transition-colors interactive-hover">
+                <span class="font-medium text-[#111111]">Instagram</span>
+                <span class="text-[#666666]">@yyyk.ora ↗</span>
+              </a>
+              <a href="https://x.com/midor1_cake" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-md border border-[#E5E5E5] hover:border-[#111111] hover:bg-[#F7F7F5] flex items-center justify-between transition-colors interactive-hover">
+                <span class="font-medium text-[#111111]">X (Twitter)</span>
+                <span class="text-[#666666]">@midor1_cake ↗</span>
+              </a>
+              <a href="https://www.pixiv.net/users/91644199" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-md border border-[#E5E5E5] hover:border-[#111111] hover:bg-[#F7F7F5] flex items-center justify-between transition-colors interactive-hover">
+                <span class="font-medium text-[#111111]">Pixiv</span>
+                <span class="text-[#666666]">ID user_ygeh2375 ↗</span>
+              </a>
+              <a href="https://www.facebook.com/gaogao.lu" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-md border border-[#E5E5E5] hover:border-[#111111] hover:bg-[#F7F7F5] flex items-center justify-between transition-colors interactive-hover">
+                <span class="font-medium text-[#111111]">Facebook</span>
+                <span class="text-[#666666]">Gaogao Lu ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-5 sm:p-8 rounded-lg border border-[#111111]/15 bg-white shadow-sm">
+          <form id="contact-form" class="space-y-5" novalidate>
+            <div>
+              <label for="form-topic" class="block text-xs font-medium text-[#111111] mb-1.5">諮詢項目 <span class="text-[#666666]">*</span></label>
+              <select id="form-topic" required
+                class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111]">
+                <option value="個人繪圖委託">個人繪圖委託（頭像 / 立繪 / 插圖）</option>
+                <option value="商業合作邀約">商業合作邀約（出版 / 品牌 / 視覺）</option>
+                <option value="圖像授權詢問">圖像授權與印製詢問</option>
+                <option value="其他事項">其他事項與交流</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="form-name" class="block text-xs font-medium text-[#111111] mb-1.5">名稱 <span class="text-red-500">*</span></label>
+                <input id="form-name" type="text" required placeholder="您的稱呼或姓名"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111]" />
+              </div>
+
+              <div>
+                <label for="form-company" class="block text-xs font-medium text-[#111111] mb-1.5">公司名 <span class="text-[#9A9C98] font-normal">(選填)</span></label>
+                <input id="form-company" type="text" placeholder="公司或品牌名稱"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="form-phone" class="block text-xs font-medium text-[#111111] mb-1.5">電話</label>
+                <input id="form-phone" type="tel" placeholder="09XX-XXX-XXX"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111]" />
+              </div>
+
+              <div>
+                <label for="form-email" class="block text-xs font-medium text-[#111111] mb-1.5">Email <span class="text-red-500">*</span></label>
+                <input id="form-email" type="email" required placeholder="you@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="form-message" class="block text-xs font-medium text-[#111111] mb-1.5">簡短說明</label>
+              <textarea id="form-message" rows="4" placeholder="請簡述您的委託項目、預計用途、希望交期或預算範圍..."
+                class="w-full px-3.5 py-2.5 rounded-md border border-[#E5E5E5] bg-[#F7F7F5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs text-[#111111] resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 rounded-md bg-[#111111] text-white text-xs font-medium tracking-[0.18em] uppercase hover:bg-[#C8E619] hover:text-[#111111] transition-colors interactive-hover">
+              送出諮詢表單 (SUBMIT) →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       固定底部聯絡資訊列 (Fixed Bottom Contact Bar)
+       ======================================================================== -->
+  <footer id="global-footer" class="fixed bottom-0 left-0 right-0 h-11 bg-white/95 backdrop-blur-md border-t border-[#E5E5E5] z-40">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between text-[11px] text-[#666666]">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-[#111111] font-medium">
+          <span class="w-2 h-2 rounded-full bg-[#C8E619] border border-[#111111]/20"></span>
+          糕糕 STUDIO
+        </span>
+        <span class="hidden sm:inline text-[#E5E5E5]">|</span>
+        <button type="button" class="copy-email-trigger hidden sm:inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors interactive-hover" title="點擊複製聯絡信箱">
+          <span class="font-display">gaogao2297@gmail.com</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F7F7F5] text-[10px]">COPY</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 font-display">
+        <a href="https://www.instagram.com/yyyk.ora" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors">IG</a>
+        <a href="https://x.com/midor1_cake" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors">X</a>
+        <a href="https://www.pixiv.net/users/91644199" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] transition-colors">PIXIV</a>
+        <span class="hidden md:inline text-[#9A9C98]">© 2026 糕糕 STUDIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       全螢幕互動翻頁書 / 線上 PDF 閱讀器 Modal
+       ======================================================================== -->
+  <div id="flipbook-modal" class="flipbook-modal" aria-hidden="true">
+    <!-- 左上返回主頁按鈕 -->
+    <button id="close-flipbook-btn" type="button"
+      class="fixed top-3.5 left-3.5 sm:top-5 sm:left-5 z-[235] px-3 py-1.5 sm:px-3.5 rounded-full bg-white/95 border border-[#111111]/20 hover:bg-[#C8E619] hover:border-[#111111] text-xs font-medium text-[#111111] shadow-sm transition-all interactive-hover">
+      ✕ 返回主頁
+    </button>
+
+    <!-- 左右邊緣快速翻頁按鈕（手機版隱藏以免遮擋內文） -->
+    <button id="fb-edge-prev" type="button" class="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-[225] w-10 h-16 rounded bg-white/90 border border-[#111111]/15 hover:bg-[#C8E619] items-center justify-center text-[#111111] transition-all interactive-hover" aria-label="上一跨頁">←</button>
+    <button id="fb-edge-next" type="button" class="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-[225] w-10 h-16 rounded bg-white/90 border border-[#111111]/15 hover:bg-[#C8E619] items-center justify-center text-[#111111] transition-all interactive-hover" aria-label="下一跨頁">→</button>
+
+    <!-- 可縮放與拖曳平移的圖層 -->
+    <div id="fb-zoom-layer" class="zoom-pan-layer">
+      <div class="magazine-viewport">
+        <div class="spread-frame-border"></div>
+        <div class="center-fold-line hidden md:block"></div>
+
+        <!-- 5 組雜誌跨頁軌道 (P.01—P.10) -->
+        <div id="fb-spreads-track" class="spreads-track">
+
+          <!-- SPREAD 1: P.01—02 (互動目錄 + 主視覺) -->
+          <article class="spread-slide grid grid-cols-1 md:grid-cols-2 bg-white">
+            <!-- 左頁 P.01 -->
+            <div class="h-auto md:h-full pt-16 pb-8 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0 border-b md:border-b-0 md:border-r border-[#111111]/8">
+              <div class="flex items-center justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase">
+                <span>P.01 — INDEX</span>
+                <span class="px-2 py-0.5 lime-badge text-[10px]">2024—2026</span>
+              </div>
+              <div class="my-auto py-2 sm:py-4 space-y-5 max-w-md">
+                <div>
+                  <span class="inline-block w-8 h-1 bg-[#C8E619] mb-3"></span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#111111] leading-snug">Selected Works &amp; Editorial Archive</h2>
+                  <p class="text-xs text-[#666666] leading-relaxed mt-2">
+                    收錄 2024 至 2026 年間的插畫創作。點擊下方章節可直接跳轉跨頁。
+                  </p>
+                </div>
+                <div class="border-t border-[#111111]/12 pt-3 space-y-2 text-xs">
+                  <button type="button" data-fb-jump="0" class="fb-jump w-full flex justify-between py-1.5 hover:pl-1 transition-all"><span><b class="px-1.5 py-0.5 bg-[#C8E619] mr-2">01</b>精選作品</span><span class="text-[#9A9C98]">P.01—02</span></button>
+                  <button type="button" data-fb-jump="1" class="fb-jump w-full flex justify-between py-1.5 hover:pl-1 transition-all"><span><b class="px-1.5 py-0.5 bg-[#F7F7F5] mr-2">02</b>故事、黑白</span><span class="text-[#9A9C98]">P.03—04</span></button>
+                  <button type="button" data-fb-jump="2" class="fb-jump w-full flex justify-between py-1.5 hover:pl-1 transition-all"><span><b class="px-1.5 py-0.5 bg-[#F7F7F5] mr-2">03</b>全幅跨頁委託展示</span><span class="text-[#9A9C98]">P.05—06</span></button>
+                  <button type="button" data-fb-jump="3" class="fb-jump w-full flex justify-between py-1.5 hover:pl-1 transition-all"><span><b class="px-1.5 py-0.5 bg-[#F7F7F5] mr-2">04</b>Q版chibi</span><span class="text-[#9A9C98]">P.07—08</span></button>
+                  <button type="button" data-fb-jump="4" class="fb-jump w-full flex justify-between py-1.5 hover:pl-1 transition-all"><span><b class="px-1.5 py-0.5 bg-[#F7F7F5] mr-2">05</b>創作者筆記與索引</span><span class="text-[#9A9C98]">P.09—10</span></button>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>糕糕 STUDIO</span><span>01</span></div>
+            </div>
+
+            <!-- 右頁 P.02 -->
+            <div class="h-auto md:h-full pt-8 md:pt-16 pb-10 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-4 md:gap-0">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>KEY VISUAL</span><span>P.02</span></div>
+              <!-- 【圖片替換區 07：翻頁書 P.02 主打作品】 -->
+              <div class="aspect-[4/5] md:aspect-auto md:flex-1 md:min-h-0 md:my-4 border border-[#111111]/10 artwork-block bg-white">
+                <img
+                  src="images/抱抱.png"
+                  alt="糕糕 STUDIO 主打作品"
+                  class="artwork-block-inner absolute inset-0 w-full h-full object-contain"
+                  onerror="this.src='https://placehold.co/1000x1250/F2F3EE/111111?text=ARTWORK+01';"
+                />
+              </div>
+              <div class="flex justify-between text-xs text-[#666666]"><span>Fig. 01 — 《晨光幾何》</span><span class="text-[#9A9C98]">02</span></div>
+            </div>
+          </article>
+
+          <!-- SPREAD 2: P.03—04 (非對稱雜誌排版) -->
+          <article class="spread-slide grid grid-cols-1 md:grid-cols-2 bg-white">
+            <div class="h-auto md:h-full pt-16 pb-8 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0 border-b md:border-b-0 md:border-r border-[#111111]/8">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>02 / SERIES I</span><span>P.03</span></div>
+              <div class="my-auto py-2 space-y-4">
+                <!-- 【圖片替換區 08：翻頁書 P.03 系列主圖】 -->
+                <div class="w-full aspect-[4/3] border border-[#111111]/10 artwork-block bg-white">
+                  <img
+                    src="images/幻象.jpg"
+                    alt="主明幻象"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/1100x820/ECEEE7/111111?text=SERIES+I';"
+                  />
+                </div>
+                <div>
+                  <span class="px-2 py-0.5 lime-badge text-[10px]">CHAPTER 01</span>
+                  <h3 class="font-display text-lg sm:text-xl font-semibold text-[#111111] mt-1.5">PERSONA5</h3>
+                  <p class="text-xs text-[#666666] leading-relaxed mt-1">
+                    這就是你想要的嗎?
+                  </p>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>DIGITAL &amp; PRINT</span><span>03</span></div>
+            </div>
+
+            <div class="h-auto md:h-full pt-8 md:pt-16 pb-10 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>DETAIL STUDY</span><span>P.04</span></div>
+              <div class="my-auto grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <!-- 【圖片替換區 09：翻頁書 P.04 細節圖 A】 -->
+                <div class="sm:col-span-7 aspect-[3/4] border border-[#111111]/10 artwork-block bg-white">
+                  <img
+                    src="images/Persona live.png"
+                    alt="PERSONA3"
+                    class="artwork-block-inner absolute inset-0 w-full h-full object-contain"
+                    onerror="this.src='https://placehold.co/700x980/ECEEE7/111111?text=DETAIL+A';"
+                  />
+                </div>
+                <div class="sm:col-span-5 space-y-3">
+                  <!-- 【圖片替換區 10：翻頁書 P.04 細節圖 B】 -->
+                  <div class="aspect-square border border-[#111111]/10 artwork-block bg-white">
+                    <img
+                      src="images/躺地板.jpg"
+                      alt="雨宮蓮"
+                      class="artwork-block-inner absolute inset-0 w-full h-full object-contain"
+                      onerror="this.src='https://placehold.co/600x600/E5E9DC/111111?text=DETAIL+B';"
+                    />
+                  </div>
+                  <div class="p-3 bg-[#F7F7F5] border-l-2 border-[#C8E619] text-[11px] text-[#666666] leading-relaxed">
+                    2026 persona live fanart
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>SERIES I — 2025</span><span>04</span></div>
+            </div>
+          </article>
+
+          <!-- SPREAD 3: P.05—06 (全幅跨頁大圖) -->
+          <article class="spread-slide grid grid-cols-1 md:grid-cols-2 bg-white">
+            <!-- 左頁 P.05 -->
+            <div class="h-auto md:h-full pt-16 pb-10 md:pb-20 px-6 sm:px-10 md:pl-14 md:pr-0 flex flex-col justify-between gap-4 md:gap-0">
+              <div class="flex justify-between md:pr-6 text-[11px] tracking-[0.2em] text-[#666666] uppercase">
+                <span>03 / PANORAMIC</span>
+                <span class="md:hidden">P.05—06</span>
+                <span class="hidden md:inline">P.05</span>
+              </div>
+              <!-- 【圖片替換區 11：翻頁書 P.05—06 全幅跨頁大圖】 -->
+              <div class="relative aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-0 md:my-4 overflow-hidden border md:border-r-0 border-[#111111]/12 bg-[#F3F4F0]">
+                <div class="panoramic-left-half">
+                  <img
+                    src="images/組都已修.png"
+                    alt="ALWAYS BE WITH YOU XD"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/2400x1400/E7ECE0/111111?text=PANORAMIC+SPREAD';"
+                  />
+                </div>
+              </div>
+              <div class="flex justify-between md:pr-6 text-xs text-[#666666]">
+                <span>《ALWAYS BE WITH YOU XD / 萱乙己》</span>
+                <span class="text-[#9A9C98] hidden md:inline">05</span>
+                <span class="text-[#9A9C98] md:hidden">05—06</span>
+              </div>
+              <p class="text-[11px] text-[#9A9C98] md:hidden">提示：可點選下方「+」放大並拖曳檢視跨頁細節。</p>
+            </div>
+
+            <!-- 右頁 P.06（僅於桌面雙頁模式顯示右半無縫拼接） -->
+            <div class="hidden md:flex h-full pt-16 pb-20 pr-14 pl-0 flex-col justify-between">
+              <div class="flex justify-between pl-6 text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>DOUBLE-PAGE VIEW</span><span>P.06</span></div>
+              <div class="relative flex-1 min-h-0 my-4 overflow-hidden border-y border-r border-[#111111]/12 bg-[#F3F4F0]">
+                <div class="panoramic-right-half">
+                  <img
+                    src="images/組都已修.png"
+                    alt="ALWAYS BE WITH YOU XD"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/2400x1400/E7ECE0/111111?text=PANORAMIC+SPREAD';"
+                  />
+                </div>
+              </div>
+              <div class="flex justify-between pl-6 text-xs text-[#9A9C98]"><span>可按「+」放大檢視細節</span><span>06</span></div>
+            </div>
+          </article>
+
+          <!-- SPREAD 4: P.07—08 (瑞士網格系列) -->
+          <article class="spread-slide grid grid-cols-1 md:grid-cols-2 bg-white">
+            <div class="h-auto md:h-full pt-16 pb-8 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0 border-b md:border-b-0 md:border-r border-[#111111]/8">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>04 / SERIES II</span><span>P.07</span></div>
+              <div class="my-auto space-y-4">
+                <div class="flex items-baseline justify-between border-b border-[#111111]/12 pb-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#111111]">Q版插圖</h3>
+                  <span class="font-display text-3xl sm:text-4xl font-bold px-2 bg-[#C8E619]">02</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                  <!-- 【圖片替換區 12：P.07 作品卡片 A】 -->
+                  <div class="aspect-[4/4.6] border border-[#111111]/10 artwork-block bg-[#F3F4F1]">
+                    <img
+                      src="images/鋪轉1.jpg"
+                      alt="明智吾郎P5BB"
+                      class="artwork-block-inner absolute inset-0 w-full h-full object-cover object-center"
+                      onerror="this.src='https://placehold.co/600x700/F3F4F1/111111?text=STUDY+04';"
+                    />
+                  </div>
+                  <!-- 【圖片替換區 13：P.07 作品卡片 B】 -->
+                  <div class="aspect-[4/4.6] border border-[#111111]/10 artwork-block bg-[#EAEDE4]">
+                    <img
+                      src="images/鋪轉2.jpg"
+                      alt="土沖Q"
+                      class="artwork-block-inner absolute inset-0 w-full h-full object-cover object-center"
+                      onerror="this.src='https://placehold.co/600x700/EAEDE4/111111?text=STUDY+05';"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>GRID SYSTEM</span><span>07</span></div>
+            </div>
+
+            <div class="h-auto md:h-full pt-8 md:pt-16 pb-10 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>ARCHIVE NOTES</span><span>P.08</span></div>
+              <div class="my-auto space-y-4">
+                <!-- 【圖片替換區 14：P.08 橫幅展示圖】 -->
+                <div class="w-full aspect-[16/10] border border-[#111111]/10 artwork-block bg-[#F0F2EC]">
+                  <img
+                    src="images/JINSNOW.jpg"
+                    alt="ACCA13 Fanart"
+                    class="artwork-block-inner absolute inset-0 w-full h-full object-cover object-center"
+                    onerror="this.src='https://placehold.co/1100x680/F0F2EC/111111?text=STUDY+06';"
+                  />
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>SELECTED 2026</span><span>08</span></div>
+            </div>
+          </article>
+
+          <!-- SPREAD 5: P.09—10 (創作者筆記與返回) -->
+          <article class="spread-slide grid grid-cols-1 md:grid-cols-2 bg-white">
+            <div class="h-auto md:h-full pt-16 pb-8 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0 border-b md:border-b-0 md:border-r border-[#111111]/8">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>05 / COLOPHON</span><span>P.09</span></div>
+              <div class="my-auto space-y-4 max-w-md">
+                <span class="px-2.5 py-0.5 lime-badge text-[10px] font-display">CREATOR NOTE</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#111111]">糕糕 STUDIO</h2>
+                <p class="text-xs text-[#666666] leading-relaxed">
+                  感謝閱讀 2024—2026 數位作品集。
+                </p>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>PUBLISHED 2026</span><span>09</span></div>
+            </div>
+
+            <div class="h-auto md:h-full pt-8 md:pt-16 pb-10 md:pb-20 px-6 sm:px-10 md:px-14 flex flex-col justify-between gap-6 md:gap-0 bg-[#F7F7F5]/60">
+              <div class="flex justify-between text-[11px] tracking-[0.2em] text-[#666666] uppercase"><span>END</span><span>P.10</span></div>
+              <div class="my-auto space-y-4 max-w-sm">
+                <div class="w-8 h-1 bg-[#C8E619]"></div>
+                <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#111111]">探索更多作品或委託？</h3>
+                <div class="flex flex-col gap-2.5 pt-2">
+                  <button type="button" id="fb-go-commission" class="w-full py-2.5 rounded-md bg-[#C8E619] text-[#111111] text-xs font-medium hover:brightness-95 transition-all">前往繪圖委託頁面 →</button>
+                  <button type="button" id="fb-close-end" class="w-full py-2.5 rounded-md bg-[#111111] text-white text-xs font-medium hover:bg-[#333333] transition-all">闔上作品集並返回主頁</button>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#9A9C98]"><span>END OF ARCHIVE</span><span>10</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 縮圖總覽抽屜 -->
+    <aside id="fb-thumb-drawer" class="thumbnail-drawer">
+      <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#E5E5E5] text-xs">
+        <span class="font-display font-semibold">PAGE OVERVIEW / 頁面總覽</span>
+        <button id="fb-close-thumbs" type="button" class="text-[#666666] hover:text-[#111111]">✕ 關閉</button>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
+        <button type="button" data-fb-thumb="0" class="fb-thumb p-2 rounded border border-[#111111] bg-[#C8E619]/25 text-[10px] font-display">P.01—02</button>
+        <button type="button" data-fb-thumb="1" class="fb-thumb p-2 rounded border border-[#E5E5E5] text-[10px] font-display">P.03—04</button>
+        <button type="button" data-fb-thumb="2" class="fb-thumb p-2 rounded border border-[#E5E5E5] text-[10px] font-display">P.05—06</button>
+        <button type="button" data-fb-thumb="3" class="fb-thumb p-2 rounded border border-[#E5E5E5] text-[10px] font-display">P.07—08</button>
+        <button type="button" data-fb-thumb="4" class="fb-thumb p-2 rounded border border-[#E5E5E5] text-[10px] font-display">P.09—10</button>
+      </div>
+    </aside>
+
+    <!-- 底部懸浮線上 PDF 工具列 -->
+    <nav class="fixed bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-[235] max-w-[94vw]">
+      <div class="px-2 sm:px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#111111]/15 shadow-lg flex items-center gap-1 sm:gap-1.5 text-xs">
+        <button id="fb-toggle-thumbs" type="button" class="px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#F7F7F5] text-[#111111] font-medium whitespace-nowrap">總覽</button>
+        <span class="h-4 w-[1px] bg-[#E5E5E5]"></span>
+        <button id="fb-prev" type="button" class="w-7 h-7 rounded-full hover:bg-[#C8E619] disabled:opacity-30 shrink-0">←</button>
+        <span id="fb-page-label" class="font-display text-[11px] sm:text-xs font-medium min-w-[66px] sm:min-w-[74px] text-center whitespace-nowrap">01—02 / 10</span>
+        <button id="fb-next" type="button" class="w-7 h-7 rounded-full hover:bg-[#C8E619] disabled:opacity-30 shrink-0">→</button>
+        <span class="h-4 w-[1px] bg-[#E5E5E5]"></span>
+        <button id="fb-zoom-out" type="button" class="w-7 h-7 rounded-full hover:bg-[#F7F7F5] disabled:opacity-30 shrink-0">−</button>
+        <button id="fb-zoom-reset" type="button" class="font-display text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full bg-[#F7F7F5] hover:bg-[#C8E619] min-w-[40px] sm:min-w-[44px]">100%</button>
+        <button id="fb-zoom-in" type="button" class="w-7 h-7 rounded-full hover:bg-[#F7F7F5] disabled:opacity-30 shrink-0">+</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       通用作品放大燈箱 (Lightbox Modal — 供 Fanart 與委託範例使用)
+       ======================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[180] bg-[#111111]/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-2xl w-full overflow-hidden border border-[#111111]/20 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#E5E5E5]">
+        <span id="lb-meta" class="font-display text-xs text-[#666666]">2026 • #persona</span>
+        <button id="lb-close" type="button" class="w-7 h-7 rounded-full hover:bg-[#C8E619] text-xs font-bold">✕</button>
+      </div>
+      <div id="lb-visual" class="relative w-full aspect-[16/10] flex flex-col items-center justify-center overflow-hidden"></div>
+      <div class="p-5 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="lb-title" class="text-base font-semibold text-[#111111]">作品標題</h3>
+          <p id="lb-desc" class="text-xs text-[#666666] mt-1">作品說明文字</p>
+        </div>
+        <span class="px-2.5 py-1 lime-badge text-[10px] font-display shrink-0">PREVIEW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量級通知提示框 (Toast) -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-[260] px-4 py-2 rounded-full bg-[#111111] text-white text-xs tracking-wider shadow-lg transition-all duration-300 flex items-center gap-2 max-w-[90vw]">
+    <span class="w-2 h-2 rounded-full bg-[#C8E619] shrink-0"></span>
+    <span id="toast-text" class="truncate"></span>
+  </div>
+
+  <!-- ========================================================================
+       全站互動邏輯 (導覽切換、搜尋、翻頁書、關於我彈出動畫、3D 弧形畫廊、表單)
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* ======================================================================
+         1A. 【FANART 同人作品圖片設定區 — 直接修改下方 image 路徑即可替換圖片】
+         - image    ：填入圖片路徑（請使用正斜線 /，例如 'images/抱抱.png'）
+                      若尚未放入圖片或路徑留空 ''，會自動顯示備用色塊佔位，不會破圖
+         - position ：卡片裁切對齊位置（人物建議 'center top'，橫幅場景用 'center'）
+         - tags     ：對應上方篩選按鈕的 data-tag（persona / zelda / VTuber / jojo）
+         ====================================================================== */
+      const fanartData = [
+        {
+          title: '主明抱一下',
+          year: '2026',
+          tags: ['persona'],
+          color: '#EFF2E7',
+          image: 'images/抱抱.png',      // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: '要是能早點遇到你該有多好'
+        },
+        {
+          title: '雨宮蓮',
+          year: '2026',
+          tags: ['persona'],
+          color: '#E9EFEA',
+          image: 'images/shadow ren.jpg', // ← 請替換為圖片路徑
+          position: 'center',
+          desc: 'showtime!'
+        },
+        {
+          title: '好結局?',
+          year: '2026',
+          tags: ['persona'],
+          color: '#F4F4F2',
+          image: 'images/幻象.jpg', // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: '這就是你想要的未來嗎'
+        },
+        {
+          title: '沒有車錢了',
+          year: '2026',
+          tags: ['persona'],
+          color: '#EAECE5',
+          image: 'images/喜多川.png', // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: '視力已經糟糕到看不到錢包裡的錢了'
+        },
+        {
+          title: '咕咕雞',
+          year: '2026',
+          tags: ['zelda'],
+          color: '#F1F4E8',
+          image: 'images/林克.PNG', // ← 請替換為圖片路徑
+          position: 'center',
+          desc: '第七隻咕咕雞躲在哪?!'
+        },
+        {
+          title: 'Memories',
+          year: '2026',
+          tags: ['persona'],
+          color: '#EFEFED',
+          image: 'images/P3_A6_8.jpg', // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: 'I will embrace the feeling'
+        },
+        {
+          title: 'persona live',
+          year: '2026',
+          tags: ['persona'],
+          color: '#F3F1EA',
+          image: 'images/plivejpg.jpg', // ← 請替換為圖片路徑
+          position: 'center',
+          desc: '穿演唱會T記得帶除濕機出門'
+        },
+        {
+          title: '黑貓',
+          year: '2026',
+          tags: ['persona'],
+          color: '#ECEEE9',
+          image: 'images/black cat day.png', // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: '吾輩才不是貓!'
+        },
+        {
+          title: '土沖',
+          year: '2026',
+          tags: ['銀魂'],
+          color: '#E7ECE0',
+          image: 'images/土沖.jpg', // ← 請替換為圖片路徑
+          position: 'center top',
+          desc: '密室篇'
+        }
+      ];
+
+      /* ======================================================================
+         1B. 【繪圖委託範例圖片設定區 — 直接修改下方 image 路徑即可替換圖片】
+         - image    ：填入圖片路徑（請使用正斜線 /，例如 'images/commission-01.png'）
+                      若尚未放入圖片或路徑留空 ''，會自動顯示備用色塊佔位，不會破圖
+         - position ：卡片裁切對齊位置（人物頭像/立繪建議 'center top'，場景圖用 'center'）
+         ====================================================================== */
+      const commissionShowcaseData = [
+        {
+          tag: 'AVATAR',
+          title: '範例 01 — 頭像',
+          desc: '胸上構圖，根據圖片複雜度報價。',
+          color: '#F2F4EC',
+          image: 'images/commision/ichicommission.PNG', // ← 請替換為範例 01 圖片路徑
+          position: 'center top'
+        },
+        {
+          tag: 'chibi',
+          title: '範例 02 — Q版',
+          desc: 'QQ全身+背景',
+          color: '#ECEEE8',
+          image: 'images/commision/Qcommission.png', // ← 請替換為範例 02 圖片路徑
+          position: 'center top'
+        },
+        {
+          tag: 'HALF BODY',
+          title: '範例 03 — 半身插圖（氛圍光影）',
+          desc: '預設簡單背景，請參考範例完成度',
+          color: '#E6ECE0',
+          image: 'images/commision/小町委託.png', // ← 請替換為範例 03 圖片路徑
+          position: 'center top'
+        },
+        {
+          tag: 'FULL SCENE',
+          title: '範例 04 — 場景背景插圖',
+          desc: '根據主題客製場景、故事 根據複雜圖報價',
+          color: '#F0F3E6',
+          image: 'images/commision/birthday.png', // ← 請替換為範例 04 圖片路徑
+          position: 'center'
+        },
+        {
+          tag: 'COMMERCIAL',
+          title: '範例 05 — 商業品牌視覺插畫',
+          desc: '針對出版、品牌活動與展覽主視覺量身打造，提供完整分層與授權。',
+          color: '#EBF0E8',
+          image: 'images/commision/動漫週.jpg', // ← 請替換為範例 05 圖片路徑
+          position: 'center'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. Toast 通知提示框 + 一鍵複製信箱 + 頂部即時搜尋功能
+         ---------------------------------------------------------------------- */
+      const toastBox = document.getElementById('toast-box');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastBox || !toastText) return;
+        toastText.textContent = message;
+        toastBox.classList.remove('opacity-0', '-translate-y-4');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.add('opacity-0', '-translate-y-4');
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = 'gaogao2297@gmail.com';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast(`已複製聯絡信箱：${email}`);
+          } catch (err) {
+            showToast(`請手動複製信箱：${email}`);
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      const searchInput = document.getElementById('global-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const searchDropdown = document.getElementById('search-dropdown');
+      const searchCount = document.getElementById('search-count');
+      const searchResultsList = document.getElementById('search-results-list');
+
+      const staticSearchItems = [
+        { type: '主頁', title: 'PORTFOLIO 作品集翻頁書 (2024—2026)', keywords: '作品集 翻頁書 portfolio pdf', action: () => { switchTab('home'); openFlipbook(); } },
+        { type: '主頁', title: '關於我 (About Me) — 糕糕 STUDIO', keywords: '關於我 about 介紹 興趣 糕糕', action: () => { switchTab('home'); document.getElementById('about-radial-stage').scrollIntoView({ behavior: 'smooth' }); } },
+        { type: '繪圖委託', title: '頭像插畫 / 半身立繪 / 全身背景 / 商業價目', keywords: '委託 價錢 價目 報價 頭像 立繪 商業', action: () => { switchTab('commission'); } },
+        { type: '繪圖委託', title: '委託流程、合約細節與常見問題 FAQ', keywords: '流程 合約 授權 使用範圍 faq 常見問題', action: () => { switchTab('commission'); setTimeout(() => document.getElementById('faq-list').scrollIntoView({ behavior: 'smooth' }), 120); } },
+        { type: '聯絡', title: '合作邀約與委託諮詢表單', keywords: '聯絡 連絡 表單 信箱 email 社群', action: () => { switchTab('contact'); } }
+      ];
+
+      function renderGlobalSearch(query) {
+        const q = query.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', !q);
+
+        if (!q) {
+          searchDropdown.classList.add('hidden');
+          searchQuery = '';
+          if (activeTab === 'fanart') renderFanart();
+          return;
+        }
+
+        const matchedFanart = fanartData
+          .filter((item) => item.title.toLowerCase().includes(q) || item.year.includes(q) || item.tags.some((t) => t.toLowerCase().includes(q)))
+          .map((item) => ({
+            type: `fanart · ${item.year}`,
+            title: item.title,
+            action: () => {
+              switchTab('fanart');
+              searchQuery = query;
+              renderFanart();
+              openLightbox(`${item.year} • ${item.tags.map((t) => '#' + t).join(' ')}`, item.title, item.desc, item.color, 'FANART ARCHIVE', item.image);
+            }
+          }));
+
+        const matchedStatic = staticSearchItems.filter(
+          (item) => item.title.toLowerCase().includes(q) || item.keywords.toLowerCase().includes(q)
+        );
+
+        const allMatches = [...matchedFanart, ...matchedStatic];
+        searchCount.textContent = `${allMatches.length} 筆`;
+        searchResultsList.innerHTML = '';
+
+        if (allMatches.length === 0) {
+          searchResultsList.innerHTML = `<div class="px-3.5 py-4 text-xs text-[#666666] text-center">找不到「${query}」相關內容</div>`;
+        } else {
+          allMatches.forEach((res) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full px-3.5 py-2.5 text-left hover:bg-[#F7F7F5] transition-colors flex items-center justify-between gap-2';
+            btn.innerHTML = `
+              <span class="text-xs font-medium text-[#111111] truncate">${res.title}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#C8E619]/50 text-[10px] text-[#111111] shrink-0">${res.type}</span>
+            `;
+            btn.addEventListener('click', () => {
+              searchDropdown.classList.add('hidden');
+              res.action();
+            });
+            searchResultsList.appendChild(btn);
+          });
+        }
+
+        searchDropdown.classList.remove('hidden');
+        if (activeTab === 'fanart') {
+          searchQuery = query;
+          renderFanart();
+        }
+      }
+
+      searchInput.addEventListener('input', (e) => renderGlobalSearch(e.target.value));
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        renderGlobalSearch('');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#global-header')) {
+          searchDropdown.classList.add('hidden');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         3. 桌面版黃綠色游標跟隨點 + 全站滑鼠跟隨 3D 晃動微互動
+         ---------------------------------------------------------------------- */
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorLabel = document.getElementById('cursor-label');
+      const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      if (!isTouchDevice) {
+        window.addEventListener('mousemove', (e) => {
+          if (!cursorDot) return;
+          cursorDot.classList.add('is-active');
+          cursorDot.style.left = `${e.clientX}px`;
+          cursorDot.style.top = `${e.clientY}px`;
+        });
+
+        document.addEventListener('mouseover', (e) => {
+          if (!cursorDot) return;
+          const labeledEl = e.target.closest('[data-cursor]');
+          const interactiveEl = e.target.closest('button, a, .interactive-hover, .curved-card, .speech-bubble');
+          if (labeledEl && labeledEl.dataset.cursor) {
+            cursorDot.classList.add('has-label');
+            cursorDot.classList.remove('is-hovering');
+            cursorLabel.textContent = labeledEl.dataset.cursor;
+          } else if (interactiveEl) {
+            cursorDot.classList.add('is-hovering');
+            cursorDot.classList.remove('has-label');
+            cursorLabel.textContent = '';
+          } else {
+            cursorDot.classList.remove('is-hovering', 'has-label');
+            cursorLabel.textContent = '';
+          }
+        });
+      }
+
+      function attachMouseSway(el, opts = {}) {
+        if (!el || isTouchDevice || el.dataset.swayBound === 'true') return;
+        el.dataset.swayBound = 'true';
+        const maxTilt = opts.maxTilt ?? 10;
+        const maxShift = opts.maxShift ?? 10;
+        const lift = opts.lift ?? 1.03;
+
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = nx * maxTilt * 2;
+          const rotX = -ny * maxTilt * 2;
+          const shiftX = nx * maxShift * 2;
+          const shiftY = ny * maxShift * 2;
+          el.classList.add('is-swaying');
+          el.style.transform = `perspective(900px) translate3d(${shiftX}px, ${shiftY - 4}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${lift})`;
+        });
+
+        el.addEventListener('mouseleave', () => {
+          el.classList.remove('is-swaying');
+          el.style.transform = '';
+        });
+      }
+
+      attachMouseSway(document.getElementById('open-flipbook-trigger'), { maxTilt: 11, maxShift: 12, lift: 1.035 });
+      attachMouseSway(document.getElementById('center-avatar-trigger'), { maxTilt: 14, maxShift: 10, lift: 1.08 });
+      document.querySelectorAll('.satellite-avatar').forEach((av) => attachMouseSway(av, { maxTilt: 14, maxShift: 8, lift: 1.1 }));
+      document.querySelectorAll('a.sway-interactive, button.sway-interactive').forEach((btn) => {
+        if (btn.id !== 'center-avatar-trigger') {
+          attachMouseSway(btn, { maxTilt: 6, maxShift: 6, lift: 1.04 });
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. 四大分頁導覽切換 (主頁 / fanart / 繪圖委託 / 聯絡)
+         ---------------------------------------------------------------------- */
+      const views = {
+        home: document.getElementById('view-home'),
+        fanart: document.getElementById('view-fanart'),
+        commission: document.getElementById('view-commission'),
+        contact: document.getElementById('view-contact')
+      };
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      let activeTab = 'home';
+
+      function switchTab(tabName) {
+        if (!views[tabName]) return;
+        activeTab = tabName;
+
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle('is-active', key === tabName);
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isMatch = btn.dataset.nav === tabName;
+          btn.classList.toggle('bg-[#C8E619]', isMatch);
+          btn.classList.toggle('text-[#111111]', isMatch);
+          btn.classList.toggle('text-[#666666]', !isMatch);
+        });
+        document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+          const isMatch = btn.dataset.nav === tabName;
+          btn.classList.toggle('bg-[#C8E619]', isMatch);
+          btn.classList.toggle('text-[#111111]', isMatch);
+          btn.classList.toggle('text-[#666666]', !isMatch);
+        });
+
+        mobileMenu.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+      });
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+      /* ----------------------------------------------------------------------
+         5. 關於我 (About Me) — 中心頭像點擊彈出四個衛星頭像 + 對話框互動
+         ---------------------------------------------------------------------- */
+      const aboutStage = document.getElementById('about-radial-stage');
+      const centerAvatarBtn = document.getElementById('center-avatar-trigger');
+      const aboutHint = document.getElementById('about-hint');
+      const satNodes = Array.from(document.querySelectorAll('.satellite-node'));
+
+      centerAvatarBtn.addEventListener('click', () => {
+        const expanded = aboutStage.classList.toggle('is-expanded');
+        centerAvatarBtn.setAttribute('aria-expanded', String(expanded));
+        aboutHint.textContent = expanded
+          ? '超連結前往其他分頁!'
+          : '點擊圖標，更認識我！';
+        if (!expanded) {
+          satNodes.forEach((n) => n.classList.remove('is-focused'));
+        }
+      });
+
+      satNodes.forEach((node) => {
+        node.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          satNodes.forEach((n) => n.classList.remove('is-focused'));
+          node.classList.add('is-focused');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. Fanart 頁面：年份篩選 + Tag 篩選 + 燈箱預覽（支援直接填入圖片路徑）
+         ---------------------------------------------------------------------- */
+      const fanartGrid = document.getElementById('fanart-grid');
+      const fanartCount = document.getElementById('fanart-count');
+      const fanartEmpty = document.getElementById('fanart-empty');
+      let selectedYear = 'all';
+      let selectedTag = 'all';
+      let searchQuery = '';
+
+      const lightbox = document.getElementById('lightbox-modal');
+      const lbMeta = document.getElementById('lb-meta');
+      const lbTitle = document.getElementById('lb-title');
+      const lbDesc = document.getElementById('lb-desc');
+      const lbVisual = document.getElementById('lb-visual');
+
+      function openLightbox(meta, title, desc, color, label, imageUrl = '') {
+        lbMeta.textContent = meta;
+        lbTitle.textContent = title;
+        lbDesc.textContent = desc;
+        lbVisual.style.backgroundColor = color;
+        lbVisual.className = 'relative w-full aspect-[16/10] flex flex-col items-center justify-center overflow-hidden';
+        lbVisual.innerHTML = `
+          ${imageUrl ? `
+            <img
+              src="${imageUrl}"
+              alt="${title}"
+              class="absolute inset-0 w-full h-full object-contain p-2"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+          ` : ''}
+          <div class="${imageUrl ? 'hidden ' : ''}px-4 text-center flex flex-col items-center justify-center">
+            <span class="px-3 py-1 lime-badge text-[10px] font-display tracking-[0.2em] mb-2">${label}</span>
+            <p class="font-display text-lg text-[#111111]">${title}</p>
+            <p class="text-xs text-[#666666] mt-1">${imageUrl ? `尚未找到圖片：${imageUrl}` : '圖片色塊佔位區（替換為實際高解析度作品圖）'}</p>
+          </div>
+        `;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      document.getElementById('lb-close').addEventListener('click', () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        }
+      });
+
+      function renderFanart() {
+        const filtered = fanartData.filter((item) => {
+          const matchYear = selectedYear === 'all' || item.year === selectedYear;
+          const matchTag = selectedTag === 'all' || item.tags.some((t) => t.toLowerCase() === selectedTag.toLowerCase());
+          const q = searchQuery.trim().toLowerCase();
+          const matchQuery = !q || item.title.toLowerCase().includes(q) || item.tags.some((t) => t.toLowerCase().includes(q)) || item.year.includes(q);
+          return matchYear && matchTag && matchQuery;
+        });
+
+        fanartCount.textContent = filtered.length;
+        fanartGrid.innerHTML = '';
+        fanartEmpty.classList.toggle('hidden', filtered.length > 0);
+
+        filtered.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = 'group sway-interactive border border-[#E5E5E5] hover:border-[#111111] rounded-lg overflow-hidden bg-white transition-all cursor-pointer interactive-hover';
+          card.dataset.cursor = 'VIEW';
+          card.innerHTML = `
+            <div class="aspect-[4/3] artwork-block border-b border-[#E5E5E5]" style="background-color: ${item.color};">
+              ${item.image ? `
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="artwork-block-inner absolute inset-0 w-full h-full object-cover"
+                  style="object-position: ${item.position || 'center'};"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+              ` : ''}
+              <!-- 找不到圖片或路徑留空時的自動備用佔位畫面 -->
+              <div class="${item.image ? 'hidden ' : ''}artwork-block-inner px-4 text-center" style="background-color: ${item.color};">
+                <span class="font-display text-[10px] tracking-[0.2em] text-[#666666] uppercase">FANART 0${idx + 1}</span>
+                <span class="text-[10px] text-[#9A9C98] mt-1 break-all">${item.image || '請於 fanartData 填入圖片路徑'}</span>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between text-[11px] text-[#666666] mb-1">
+                <span class="font-display">${item.year}</span>
+                <div class="flex gap-1 flex-wrap justify-end">
+                  ${item.tags.map((t) => `<span class="px-2 py-0.5 rounded-full bg-[#F7F7F5] text-[10px] text-[#111111]">#${t}</span>`).join('')}
+                </div>
+              </div>
+              <h3 class="text-sm font-semibold text-[#111111] group-hover:underline decoration-[#C8E619] decoration-2 underline-offset-4">${item.title}</h3>
+            </div>
+          `;
+          attachMouseSway(card, { maxTilt: 8, maxShift: 8, lift: 1.025 });
+          card.addEventListener('click', () => {
+            openLightbox(`${item.year} • ${item.tags.map((t) => '#' + t).join(' ')}`, item.title, item.desc, item.color, 'FANART ARCHIVE', item.image);
+          });
+          fanartGrid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.year-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedYear = btn.dataset.year;
+          document.querySelectorAll('.year-filter-btn').forEach((b) => {
+            const active = b.dataset.year === selectedYear;
+            b.classList.toggle('bg-[#111111]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-[#F7F7F5]', !active);
+            b.classList.toggle('text-[#666666]', !active);
+          });
+          renderFanart();
+        });
+      });
+
+      document.querySelectorAll('.tag-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTag = btn.dataset.tag;
+          document.querySelectorAll('.tag-filter-btn').forEach((b) => {
+            const active = b.dataset.tag === selectedTag;
+            b.classList.toggle('bg-[#C8E619]', active);
+            b.classList.toggle('text-[#111111]', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-[#666666]', !active);
+          });
+          renderFanart();
+        });
+      });
+
+      document.getElementById('reset-fanart-filters').addEventListener('click', () => {
+        selectedYear = 'all';
+        selectedTag = 'all';
+        searchQuery = '';
+        document.getElementById('global-search-input').value = '';
+        document.querySelector('.year-filter-btn[data-year="all"]').click();
+        document.querySelector('.tag-filter-btn[data-tag="all"]').click();
+      });
+
+      renderFanart();
+
+      /* ----------------------------------------------------------------------
+         7. 繪圖委託頁：凸面魚眼 3D 透視範例展示牆（支援直接填入圖片路徑）
+         ---------------------------------------------------------------------- */
+      const curvedCarousel = document.getElementById('curved-carousel');
+      const curvedDots = document.getElementById('curved-dots');
+      const curvedTitle = document.getElementById('curved-active-title');
+      const curvedDesc = document.getElementById('curved-active-desc');
+      let activeCurvedIdx = 2;
+      const curvedCardEls = [];
+
+      function getCircularOffset(idx, activeIdx, total) {
+        let diff = idx - activeIdx;
+        if (diff > Math.floor(total / 2)) diff -= total;
+        if (diff < -Math.floor(total / 2)) diff += total;
+        return diff;
+      }
+
+      function getCurvedBaseTransform(idx) {
+        const total = commissionShowcaseData.length;
+        const offset = getCircularOffset(idx, activeCurvedIdx, total);
+        const absOffset = Math.abs(offset);
+        const isMobile = window.innerWidth < 640;
+
+        let translateX = 0;
+        let translateZ = 56;
+        let rotateY = 0;
+        let scale = 1.04;
+        let opacity = 1;
+
+        if (absOffset === 1) {
+          translateX = Math.sign(offset) * (isMobile ? 168 : 272);
+          translateZ = isMobile ? -48 : -58;
+          rotateY = Math.sign(offset) * (isMobile ? 32 : 38);
+          scale = 0.92;
+          opacity = 0.92;
+        } else if (absOffset >= 2) {
+          translateX = Math.sign(offset) * (isMobile ? 280 : 478);
+          translateZ = isMobile ? -160 : -210;
+          rotateY = Math.sign(offset) * (isMobile ? 52 : 58);
+          scale = 0.78;
+          opacity = isMobile ? 0.5 : 0.74;
+        }
+
+        return {
+          offset,
+          absOffset,
+          translateX,
+          translateY: 0,
+          translateZ,
+          rotateY,
+          scale,
+          opacity,
+          css: `translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`
+        };
+      }
+
+      function initCurvedShowcase() {
+        curvedCarousel.innerHTML = '';
+        curvedDots.innerHTML = '';
+        curvedCardEls.length = 0;
+
+        commissionShowcaseData.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'curved-card';
+          card.dataset.idx = String(idx);
+          card.dataset.prevOffset = String(getCircularOffset(idx, activeCurvedIdx, commissionShowcaseData.length));
+          card.dataset.cursor = 'VIEW';
+          card.innerHTML = `
+            <div class="curved-card-inner relative w-full h-full" style="background-color: ${item.color};">
+              ${item.image ? `
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="absolute inset-0 w-full h-full object-cover"
+                  style="object-position: ${item.position || 'center'};"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+              ` : ''}
+              <!-- 找不到圖片或路徑留空時的自動備用佔位畫面 -->
+              <div class="${item.image ? 'hidden ' : ''}w-full h-full flex flex-col items-center justify-center p-4 pb-14 text-center">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-full bg-white/85 border border-[#111111]/12 flex items-center justify-center mb-2 shadow-sm">
+                  <span class="font-display text-[10px] font-bold text-[#111111]">IMG</span>
+                </div>
+                <p class="font-display text-xs font-semibold text-[#111111]">SAMPLE 0${idx + 1}</p>
+                <p class="text-[10px] text-[#666666] mt-0.5 break-all px-2">${item.image || '請於設定區填入圖片路徑'}</p>
+              </div>
+            </div>
+            <!-- 頂部標籤浮層（固定不隨圖片放大變形） -->
+            <div class="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+              <span class="px-2 py-0.5 lime-badge text-[9px] font-display tracking-wider shadow-sm">${item.tag}</span>
+              <span class="px-1.5 py-0.5 rounded bg-white/85 backdrop-blur-sm font-display text-[10px] font-semibold text-[#111111]">0${idx + 1}</span>
+            </div>
+            <div class="curved-card-meta text-left z-10">
+              <p class="text-[11px] font-semibold text-[#111111] truncate">${item.title}</p>
+              <p class="text-[9px] text-[#666666] truncate mt-0.5">${item.tag} • 點擊檢視</p>
+            </div>
+          `;
+
+          if (!isTouchDevice) {
+            card.addEventListener('mousemove', (e) => {
+              const base = getCurvedBaseTransform(idx);
+              const rect = card.getBoundingClientRect();
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              const hoverTiltY = base.rotateY + nx * 14;
+              const hoverTiltX = -ny * 12;
+              const hoverZ = base.translateZ + 32;
+              card.classList.add('is-hover-tilting');
+              card.style.transform = `translate3d(${base.translateX + nx * 8}px, -6px, ${hoverZ}px) rotateX(${hoverTiltX}deg) rotateY(${hoverTiltY}deg) scale(${base.scale * 1.045})`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+              card.classList.remove('is-hover-tilting');
+              const base = getCurvedBaseTransform(idx);
+              card.style.transform = base.css;
+            });
+          }
+
+          card.addEventListener('click', () => {
+            if (curvedDragged) return;
+            if (idx === activeCurvedIdx) {
+              openLightbox(`COMMISSION • ${item.tag}`, item.title, item.desc, item.color, item.tag, item.image);
+            } else {
+              activeCurvedIdx = idx;
+              updateCurvedShowcase();
+            }
+          });
+
+          curvedCarousel.appendChild(card);
+          curvedCardEls.push(card);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'h-2 rounded-full transition-all duration-300 interactive-hover';
+          dot.setAttribute('aria-label', `切換至範例 ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            activeCurvedIdx = idx;
+            updateCurvedShowcase();
+          });
+          curvedDots.appendChild(dot);
+        });
+
+        updateCurvedShowcase();
+      }
+
+      function updateCurvedShowcase() {
+        curvedCardEls.forEach((card, idx) => {
+          const prevOffset = Number(card.dataset.prevOffset ?? 0);
+          const base = getCurvedBaseTransform(idx);
+          const isWrapping = Math.abs(base.offset - prevOffset) > 2;
+
+          card.classList.remove('is-hover-tilting');
+          card.classList.toggle('is-center', base.offset === 0);
+          card.style.zIndex = String(30 - base.absOffset * 5);
+
+          if (isWrapping) {
+            card.classList.add('is-instant');
+            card.style.transform = base.css;
+            card.style.opacity = String(base.opacity);
+            void card.offsetWidth;
+            card.classList.remove('is-instant');
+          } else {
+            card.style.transform = base.css;
+            card.style.opacity = String(base.opacity);
+          }
+
+          card.dataset.prevOffset = String(base.offset);
+        });
+
+        Array.from(curvedDots.children).forEach((dot, idx) => {
+          const active = idx === activeCurvedIdx;
+          dot.className = active
+            ? 'w-7 h-2 rounded-full bg-[#111111] transition-all duration-300'
+            : 'w-2 h-2 rounded-full bg-[#111111]/20 hover:bg-[#C8E619] transition-all duration-300';
+        });
+
+        const current = commissionShowcaseData[activeCurvedIdx];
+        curvedTitle.textContent = current.title;
+        curvedDesc.textContent = current.desc;
+      }
+
+      let curvedPointerDown = false;
+      let curvedStartX = 0;
+      let curvedDragged = false;
+
+      curvedCarousel.addEventListener('pointerdown', (e) => {
+        curvedPointerDown = true;
+        curvedDragged = false;
+        curvedStartX = e.clientX;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!curvedPointerDown) return;
+        const dx = e.clientX - curvedStartX;
+        if (Math.abs(dx) > 42) {
+          curvedDragged = true;
+          curvedPointerDown = false;
+          if (dx < 0) {
+            activeCurvedIdx = (activeCurvedIdx + 1) % commissionShowcaseData.length;
+          } else {
+            activeCurvedIdx = (activeCurvedIdx - 1 + commissionShowcaseData.length) % commissionShowcaseData.length;
+          }
+          updateCurvedShowcase();
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        curvedPointerDown = false;
+        setTimeout(() => { curvedDragged = false; }, 60);
+      });
+
+      document.getElementById('curved-prev').addEventListener('click', () => {
+        activeCurvedIdx = (activeCurvedIdx - 1 + commissionShowcaseData.length) % commissionShowcaseData.length;
+        updateCurvedShowcase();
+      });
+      document.getElementById('curved-next').addEventListener('click', () => {
+        activeCurvedIdx = (activeCurvedIdx + 1) % commissionShowcaseData.length;
+        updateCurvedShowcase();
+      });
+      window.addEventListener('resize', updateCurvedShowcase);
+      initCurvedShowcase();
+
+      /* ----------------------------------------------------------------------
+         8. 繪圖委託頁：項目下拉選單篩選 + 常見問題收縮選單 (FAQ Accordion)
+         ---------------------------------------------------------------------- */
+      const commissionSelect = document.getElementById('commission-item-select');
+      const pricingCards = document.querySelectorAll('.pricing-card');
+
+      commissionSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        pricingCards.forEach((card) => {
+          const match = val === 'all' || card.dataset.category === val;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const wasOpen = item.classList.contains('is-open');
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('is-open'));
+          if (!wasOpen) item.classList.add('is-open');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. 全螢幕互動翻頁書 / 線上 PDF 閱讀器控制邏輯
+         ---------------------------------------------------------------------- */
+      const fbModal = document.getElementById('flipbook-modal');
+      const fbTrack = document.getElementById('fb-spreads-track');
+      const fbZoomLayer = document.getElementById('fb-zoom-layer');
+      const fbPageLabel = document.getElementById('fb-page-label');
+      const fbPrev = document.getElementById('fb-prev');
+      const fbNext = document.getElementById('fb-next');
+      const fbEdgePrev = document.getElementById('fb-edge-prev');
+      const fbEdgeNext = document.getElementById('fb-edge-next');
+      const fbZoomReset = document.getElementById('fb-zoom-reset');
+      const fbThumbDrawer = document.getElementById('fb-thumb-drawer');
+
+      const fbLabels = ['01—02 / 10', '03—04 / 10', '05—06 / 10', '07—08 / 10', '09—10 / 10'];
+      let fbIndex = 0;
+      let fbZoom = 1;
+      let fbPanX = 0;
+      let fbPanY = 0;
+      let fbDragging = false;
+      let fbDragX = 0;
+      let fbDragY = 0;
+      let fbWheelLock = false;
+
+      function applyFbZoom() {
+        fbZoomLayer.style.transform = `translate3d(${fbPanX}px, ${fbPanY}px, 0) scale(${fbZoom})`;
+        fbZoomReset.textContent = `${Math.round(fbZoom * 100)}%`;
+        fbZoomLayer.style.cursor = fbZoom > 1 ? (fbDragging ? 'grabbing' : 'grab') : 'default';
+      }
+
+      function resetFbZoom() {
+        fbZoom = 1;
+        fbPanX = 0;
+        fbPanY = 0;
+        applyFbZoom();
+      }
+
+      function goToFbSpread(idx) {
+        if (idx < 0 || idx >= fbLabels.length) return;
+        fbIndex = idx;
+        if (fbZoom !== 1) resetFbZoom();
+        fbTrack.style.transform = `translate3d(-${fbIndex * 100}%, 0, 0)`;
+        const currentSlide = fbTrack.children[fbIndex];
+        if (currentSlide) currentSlide.scrollTop = 0;
+
+        fbPageLabel.textContent = fbLabels[fbIndex];
+        fbPrev.disabled = fbIndex === 0;
+        fbNext.disabled = fbIndex === fbLabels.length - 1;
+        fbEdgePrev.style.opacity = fbIndex === 0 ? '0.25' : '0.85';
+        fbEdgeNext.style.opacity = fbIndex === fbLabels.length - 1 ? '0.25' : '0.85';
+
+        document.querySelectorAll('.fb-thumb').forEach((t) => {
+          const active = Number(t.dataset.fbThumb) === fbIndex;
+          t.classList.toggle('border-[#111111]', active);
+          t.classList.toggle('bg-[#C8E619]/25', active);
+          t.classList.toggle('border-[#E5E5E5]', !active);
+        });
+      }
+
+      function openFlipbook() {
+        fbModal.classList.add('is-open');
+        fbModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        goToFbSpread(0);
+      }
+
+      function closeFlipbook() {
+        fbModal.classList.remove('is-open');
+        fbModal.setAttribute('aria-hidden', 'true');
+        fbThumbDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+        resetFbZoom();
+      }
+
+      document.getElementById('open-flipbook-trigger').addEventListener('click', openFlipbook);
+      document.getElementById('open-flipbook-btn-sub').addEventListener('click', openFlipbook);
+      document.getElementById('close-flipbook-btn').addEventListener('click', closeFlipbook);
+      document.getElementById('fb-close-end').addEventListener('click', closeFlipbook);
+      document.getElementById('fb-go-commission').addEventListener('click', () => {
+        closeFlipbook();
+        switchTab('commission');
+      });
+
+      fbPrev.addEventListener('click', () => goToFbSpread(fbIndex - 1));
+      fbNext.addEventListener('click', () => goToFbSpread(fbIndex + 1));
+      fbEdgePrev.addEventListener('click', () => goToFbSpread(fbIndex - 1));
+      fbEdgeNext.addEventListener('click', () => goToFbSpread(fbIndex + 1));
+
+      document.getElementById('fb-zoom-in').addEventListener('click', () => {
+        fbZoom = fbZoom < 1.35 ? 1.35 : 1.75;
+        applyFbZoom();
+      });
+      document.getElementById('fb-zoom-out').addEventListener('click', () => {
+        if (fbZoom > 1.35) { fbZoom = 1.35; applyFbZoom(); } else { resetFbZoom(); }
+      });
+      fbZoomReset.addEventListener('click', resetFbZoom);
+
+      fbZoomLayer.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button')) return;
+        if (fbZoom === 1) { fbZoom = 1.35; applyFbZoom(); showToast('已放大至 135%，可拖曳移動'); }
+        else { resetFbZoom(); }
+      });
+
+      // 桌面滑鼠拖曳平移（放大模式）
+      fbZoomLayer.addEventListener('mousedown', (e) => {
+        if (fbZoom <= 1 || e.target.closest('button')) return;
+        fbDragging = true;
+        fbZoomLayer.classList.add('is-dragging');
+        fbDragX = e.clientX - fbPanX;
+        fbDragY = e.clientY - fbPanY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!fbDragging) return;
+        const maxX = (window.innerWidth * (fbZoom - 1)) / 2;
+        const maxY = (window.innerHeight * (fbZoom - 1)) / 2;
+        fbPanX = Math.max(-maxX, Math.min(maxX, e.clientX - fbDragX));
+        fbPanY = Math.max(-maxY, Math.min(maxY, e.clientY - fbDragY));
+        applyFbZoom();
+      });
+      window.addEventListener('mouseup', () => {
+        if (!fbDragging) return;
+        fbDragging = false;
+        fbZoomLayer.classList.remove('is-dragging');
+        applyFbZoom();
+      });
+
+      // 手機觸控左右滑動翻頁（未放大時）＋ 放大後單指拖曳平移
+      let fbTouchStartX = 0;
+      let fbTouchStartY = 0;
+      fbZoomLayer.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        fbTouchStartX = e.touches[0].clientX;
+        fbTouchStartY = e.touches[0].clientY;
+        if (fbZoom > 1) {
+          fbDragging = true;
+          fbZoomLayer.classList.add('is-dragging');
+          fbDragX = fbTouchStartX - fbPanX;
+          fbDragY = fbTouchStartY - fbPanY;
+        }
+      }, { passive: true });
+
+      fbZoomLayer.addEventListener('touchmove', (e) => {
+        if (!fbDragging || fbZoom <= 1 || e.touches.length !== 1) return;
+        const maxX = (window.innerWidth * (fbZoom - 1)) / 2;
+        const maxY = (window.innerHeight * (fbZoom - 1)) / 2;
+        fbPanX = Math.max(-maxX, Math.min(maxX, e.touches[0].clientX - fbDragX));
+        fbPanY = Math.max(-maxY, Math.min(maxY, e.touches[0].clientY - fbDragY));
+        applyFbZoom();
+      }, { passive: true });
+
+      fbZoomLayer.addEventListener('touchend', (e) => {
+        if (fbDragging) {
+          fbDragging = false;
+          fbZoomLayer.classList.remove('is-dragging');
+          applyFbZoom();
+          return;
+        }
+        if (fbZoom > 1 || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - fbTouchStartX;
+        const dy = e.changedTouches[0].clientY - fbTouchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && fbIndex < fbLabels.length - 1) goToFbSpread(fbIndex + 1);
+          else if (dx > 0 && fbIndex > 0) goToFbSpread(fbIndex - 1);
+        }
+      }, { passive: true });
+
+      document.getElementById('fb-toggle-thumbs').addEventListener('click', () => fbThumbDrawer.classList.toggle('is-open'));
+      document.getElementById('fb-close-thumbs').addEventListener('click', () => fbThumbDrawer.classList.remove('is-open'));
+      document.querySelectorAll('.fb-thumb').forEach((t) => {
+        t.addEventListener('click', () => {
+          goToFbSpread(Number(t.dataset.fbThumb));
+          fbThumbDrawer.classList.remove('is-open');
+        });
+      });
+      document.querySelectorAll('.fb-jump').forEach((j) => {
+        j.addEventListener('click', () => goToFbSpread(Number(j.dataset.fbJump)));
+      });
+
+      fbModal.addEventListener('wheel', (e) => {
+        if (!fbModal.classList.contains('is-open') || fbZoom > 1 || fbWheelLock || window.innerWidth < 768) return;
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(delta) < 24) return;
+        fbWheelLock = true;
+        if (delta > 0 && fbIndex < fbLabels.length - 1) goToFbSpread(fbIndex + 1);
+        else if (delta < 0 && fbIndex > 0) goToFbSpread(fbIndex - 1);
+        setTimeout(() => { fbWheelLock = false; }, 560);
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (!fbModal.classList.contains('is-open')) return;
+        if (e.key === 'ArrowRight') goToFbSpread(fbIndex + 1);
+        else if (e.key === 'ArrowLeft') goToFbSpread(fbIndex - 1);
+        else if (e.key === 'Escape') closeFlipbook();
+        else if (e.key === '+' || e.key === '=') document.getElementById('fb-zoom-in').click();
+        else if (e.key === '-') document.getElementById('fb-zoom-out').click();
+      });
+
+      /* ----------------------------------------------------------------------
+         10. 聯絡表單驗證與送出回饋
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('form-name').value.trim();
+        const email = document.getElementById('form-email').value.trim();
+        if (!name || !email) {
+          showToast('請填寫必填欄位（名稱與 Email）');
+          return;
+        }
+        showToast('已收到您的諮詢！將於 1–2 個工作天內回覆');
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
